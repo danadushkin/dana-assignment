@@ -12,7 +12,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--fb-mono" });
 // A one-page home assignment. Not for search engines: only people with the link should
 // find it (robots below + X-Robots-Tag in next.config).
 export const metadata: Metadata = {
-  title: "Futureproof 2026 — Build What’s Next",
+  title: "Futureproof 2026",
   robots: { index: false, follow: false, nocache: true },
 };
 

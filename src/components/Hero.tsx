@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { abs, absC, absR, u, f, crux, body } from "@/lib/u";
+import { abs, absC, absR, u, f, crux, body, bodyW } from "@/lib/u";
 import { Badge } from "./Bits";
 import { GlitchText } from "./GlitchText";
 
-// The hero starts empty: these objects only appear behind the cursor as it moves.
+// The hero starts empty: these objects only appear behind the cursor as it moves,
+// half of them under the text and half over it.
 const TRAIL = ["h-cloud.webp", "h-cube.webp", "h-puzzle.webp", "h-key-ctrl.webp", "h-key-lime.webp", "h-folder.webp", "h-curve.webp", "h-magnifier.webp", "h-asterisk.webp", "h-pencil.webp", "h-stars.webp"];
 
 const NAV: [string, string][] = [
@@ -35,6 +36,7 @@ function useClock() {
 export function Hero({ logo }: { logo: string }) {
   const { tlv, nyc } = useClock();
   const trailRef = useRef<HTMLDivElement>(null);
+  const backRef = useRef<HTMLDivElement>(null);
   const last = useRef<{ x: number; y: number } | null>(null);
   const n = useRef(0);
 
@@ -64,13 +66,15 @@ export function Hero({ logo }: { logo: string }) {
     img.draggable = false;
     const size = r.width * (0.065 + Math.random() * 0.035);
     img.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${size}px;height:auto;pointer-events:none;--r:${(Math.random() * 40 - 20).toFixed(1)}deg;animation:trail 1.1s cubic-bezier(.22,1,.36,1) forwards`;
-    box.appendChild(img);
+    // every other object goes behind the title/text, the rest in front
+    (n.current % 2 ? box : backRef.current ?? box).appendChild(img);
     setTimeout(() => img.remove(), 1150);
   };
 
   return (
     <header id="top" className="grid-bg relative overflow-hidden" style={{ height: f(1066) }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
 
+      <div ref={backRef} className="pointer-events-none absolute inset-0 z-10" />
       <div ref={trailRef} className="pointer-events-none absolute inset-0 z-30" />
 
       {/* logo */}
@@ -83,7 +87,7 @@ export function Hero({ logo }: { logo: string }) {
       </div>
 
       {/* menu */}
-      <nav className="f-crux absolute z-20 flex items-center uppercase" style={{ right: u(48), top: f(30), fontSize: crux(22), lineHeight: f(18), gap: u(56) }}>
+      <nav className="f-crux absolute z-20 flex items-center uppercase" style={{ right: u(48), top: f(30), fontSize: `max(22px, ${f(22)})`, lineHeight: f(18), gap: u(56) }}>
         {NAV.map(([label, href], i) => (
           <a key={label} href={href} className="relative flex items-center" style={{ gap: f(8) }}>
             {i === 0 && <span className="bg-lilac" style={{ width: f(7), height: f(7) }} />}
@@ -108,7 +112,7 @@ export function Hero({ logo }: { logo: string }) {
         </h1>
       </div>
 
-      <p className="absolute z-20 text-center" style={{ ...absC(587, 521, 746), fontSize: body(20), lineHeight: 1.3 }}>
+      <p className="absolute z-20 text-center" style={{ ...absC(587, 521, 746), width: bodyW(746, 20), left: `calc(50% - ${bodyW(746, 20)} / 2)`, fontSize: body(20), lineHeight: 1.4 }}>
         48 hours to explore bold ideas, experiment with new possibilities, and turn creative thinking into something real. Work together, build fast,
         and bring your vision to life. Challenge assumptions, push boundaries, and embrace the unexpected.
       </p>

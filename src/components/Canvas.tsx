@@ -25,7 +25,8 @@ export function Canvas() {
     const top = 173 * fu * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
-    const rise = ease(range(p, 0.024, 0.237));
+    // the picture finishes growing first (open ends at p = 0.12), then the guides + text rise
+    const rise = ease(range(p, 0.13, 0.31));
     if (over.current) {
       over.current.style.transform = `translateY(${(1 - rise) * vh}px)`;
       over.current.style.opacity = String(rise);
