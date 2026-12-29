@@ -1,6 +1,6 @@
 "use client";
-import { useRef, type CSSProperties, type ReactNode } from "react";
-import { abs, u } from "@/lib/u";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { abs, u, f } from "@/lib/u";
 import { SmallButton, Tags } from "./Bits";
 
 let top = 10;
@@ -50,10 +50,10 @@ function Drag({ style, children, label }: { style: CSSProperties; children: Reac
 }
 
 // eslint-disable-next-line @next/next/no-img-element
-const Img = ({ f, w, h }: { f: string; w: number; h: number }) => <img src={`/img/${f}`} alt="" draggable={false} className="block" style={{ width: u(w), height: u(h) }} />;
+const Img = ({ f: file, w, h }: { f: string; w: number; h: number }) => <img src={`/img/${file}`} alt="" draggable={false} className="block" style={{ width: f(w), height: f(h) }} />;
 
 const caption = (a: string, b: string, w: number) => (
-  <div className="f-crux flex justify-between uppercase text-stone" style={{ width: u(w), fontSize: u(10), lineHeight: u(6), marginTop: u(6) }}>
+  <div className="f-crux flex justify-between uppercase text-stone" style={{ width: f(w), fontSize: f(10), lineHeight: f(6), marginTop: f(6) }}>
     <span>{a}</span>
     <span>{b}</span>
   </div>
@@ -69,12 +69,26 @@ const FEATURES: [string, string, string][] = [
 ];
 
 export function About({ ellipse }: { ellipse: string }) {
+  // the six project kinds come in one after another (icon + text together) when the row scrolls in
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = grid.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        el.classList.add("on");
+        io.disconnect();
+      }
+    }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   // window-relative coordinates: the frame sits at (0, 3515) in Figma
-  const at = (x: number, y: number): CSSProperties => ({ position: "absolute", left: u(x), top: u(y - 3515) });
+  const at = (x: number, y: number): CSSProperties => ({ position: "absolute", left: u(x), top: f(y - 3515) });
   return (
-    <section id="about" className="relative" style={{ height: u(1172), borderTop: "1px solid #e8c6ff" }}>
+    <section id="about" className="relative" style={{ height: f(1172), borderTop: "1px solid #e8c6ff" }}>
       {/* the playground */}
-      <div className="grid-bg-lilac absolute overflow-hidden" style={{ left: 0, top: 0, width: u(1280), height: u(845), borderRight: `${u(1.27)} solid #e8c6ff`, borderBottom: `${u(1.27)} solid #e8c6ff` }}>
+      <div className="grid-bg-lilac absolute overflow-hidden" style={{ left: 0, top: 0, width: u(1280), height: f(845), borderRight: `${f(1.27)} solid #e8c6ff`, borderBottom: `${f(1.27)} solid #e8c6ff` }}>
         <Drag style={at(232, 3799)}><Img f="b-arrow-left.svg" w={81} h={172} /></Drag>
         <Drag style={at(810, 3630)}><Img f="b-arrow-right.svg" w={118} h={122} /></Drag>
         <Drag style={at(288, 3608)}><Img f="b-code1.webp" w={159} h={77} /></Drag>
@@ -88,12 +102,12 @@ export function About({ ellipse }: { ellipse: string }) {
         <Drag style={at(827, 3752)}><Img f="b-magnifier.webp" w={74} h={89} /></Drag>
         <Drag style={at(387, 4022)}><Img f="b-hand.webp" w={43} h={53} /></Drag>
         <Drag style={at(430, 3845)} label="Connected Pieces">
-          <div className="relative text-center font-medium whitespace-nowrap" style={{ width: u(364), fontSize: u(76.5), lineHeight: u(77), letterSpacing: u(-3.06), color: "#797979" }}>
+          <div className="relative text-center font-medium whitespace-nowrap" style={{ width: f(364), fontSize: f(76.5), lineHeight: f(77), letterSpacing: f(-3.06), color: "#797979" }}>
             Connected
             <br />
             <span className="relative inline-block">
               Pieces
-              <span className="pointer-events-none absolute" style={{ left: "50%", top: "50%", width: u(301), height: u(125), transform: "translate(-50%,-50%)" }} dangerouslySetInnerHTML={{ __html: ellipse }} />
+              <span className="pointer-events-none absolute" style={{ left: "50%", top: "50%", width: f(301), height: f(125), transform: "translate(-50%,-50%)" }} dangerouslySetInnerHTML={{ __html: ellipse }} />
             </span>
           </div>
         </Drag>
@@ -103,12 +117,12 @@ export function About({ ellipse }: { ellipse: string }) {
 
       {/* about copy */}
       <Tags a="About" b="</Future_proof>" style={abs(1337, 162)} />
-      <h2 className="font-medium" style={{ ...abs(1336, 190), fontSize: u(92), lineHeight: u(87), letterSpacing: u(-2.76) }}>
+      <h2 className="font-medium" style={{ ...abs(1336, 190), fontSize: f(92), lineHeight: f(87), letterSpacing: f(-2.76) }}>
         What It’s
         <br />
         About
       </h2>
-      <p style={{ ...abs(1336, 398, 433), fontSize: u(16), lineHeight: u(21) }}>
+      <p style={{ ...abs(1336, 398, 433), fontSize: f(16), lineHeight: f(21) }}>
         Futureproof is Cyera’s annual hackathon — a chance to step outside the day-to-day, explore new ideas, experiment, and build. Think AI
         experiments, new product concepts, smarter internal tools, better workflows — or something completely unexpected. Bring a problem, a
         possibility, or something you’ve always wanted to try.
@@ -116,14 +130,16 @@ export function About({ ellipse }: { ellipse: string }) {
       <SmallButton style={abs(1337, 559)} />
 
       {/* six kinds of projects */}
-      <div className="absolute inset-x-0 grid grid-cols-3" style={{ top: u(845), borderTop: `${u(1.27)} solid #e8c6ff` }}>
-        {FEATURES.map(([icon, title, body]) => (
-          <div key={title} className="flex items-start" style={{ height: u(163.5), padding: `${u(46)} 0 0 ${u(56)}`, gap: u(28), borderRight: `${u(1.27)} solid #e8c6ff`, borderBottom: `${u(1.27)} solid #e8c6ff` }}>
+      <div ref={grid} className="feat absolute inset-x-0 grid grid-cols-3" style={{ top: f(845), borderTop: `${f(1.27)} solid #e8c6ff` }}>
+        {FEATURES.map(([icon, title, body], i) => (
+          <div key={title} className="flex items-start" style={{ height: f(163.5), padding: `${f(46)} 0 0 ${u(56)}`, gap: f(28), borderRight: `${f(1.27)} solid #e8c6ff`, borderBottom: `${f(1.27)} solid #e8c6ff` }}>
+            <div className="feat-item flex items-start" style={{ gap: f(28), transitionDelay: `${i * 0.18}s` }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/img/${icon}`} alt="" style={{ width: u(67), height: u(67) }} />
-            <div style={{ width: u(353) }}>
-              <div className="font-medium" style={{ fontSize: u(16), lineHeight: u(14), letterSpacing: u(-0.4) }}>{title}</div>
-              <div style={{ fontSize: u(16), lineHeight: u(24), marginTop: u(7) }}>{body}</div>
+            <img src={`/img/${icon}`} alt="" style={{ width: f(67), height: f(67) }} />
+            <div style={{ width: f(353) }}>
+              <div className="font-medium" style={{ fontSize: f(16), lineHeight: f(14), letterSpacing: f(-0.4) }}>{title}</div>
+              <div style={{ fontSize: f(16), lineHeight: f(24), marginTop: f(7) }}>{body}</div>
+            </div>
             </div>
           </div>
         ))}

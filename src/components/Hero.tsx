@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { abs, u } from "@/lib/u";
+import { abs, absC, absR, u, f } from "@/lib/u";
 import { Badge } from "./Bits";
 import { GlitchText } from "./GlitchText";
 
@@ -41,9 +41,20 @@ export function Hero({ logo }: { logo: string }) {
   const onMove = (e: React.MouseEvent) => {
     const box = trailRef.current;
     if (!box) return;
+    // no trail over the top bar (logo, clocks, menu)
+    if ((e.target as Element).closest("nav, [data-topbar]")) {
+      last.current = null;
+      return;
+    }
     const r = box.getBoundingClientRect();
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
+    // nor in the strip the menu sits in
+    const fu = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1;
+    if (y < 80 * fu) {
+      last.current = null;
+      return;
+    }
     const step = r.width * 0.06;
     if (last.current && Math.hypot(x - last.current.x, y - last.current.y) < step) return;
     last.current = { x, y };
@@ -58,46 +69,46 @@ export function Hero({ logo }: { logo: string }) {
   };
 
   return (
-    <header id="top" className="grid-bg relative overflow-hidden" style={{ height: u(1066) }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
+    <header id="top" className="grid-bg relative overflow-hidden" style={{ height: f(1066) }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
 
       <div ref={trailRef} className="pointer-events-none absolute inset-0 z-30" />
 
       {/* logo */}
-      <a href="#top" aria-label="Futureproof 2026" style={abs(25, 19, 169, 124)} className="z-20" dangerouslySetInnerHTML={{ __html: logo }} />
+      <a data-topbar href="#top" aria-label="Futureproof 2026" style={abs(25, 19, 169, 124)} className="z-20" dangerouslySetInnerHTML={{ __html: logo }} />
 
       {/* clocks */}
-      <div className="f-crux absolute z-20 flex uppercase" style={{ left: u(265), top: u(30), fontSize: u(22), lineHeight: u(18), gap: u(85) }}>
+      <div data-topbar className="f-crux absolute z-20 flex uppercase" style={{ left: u(265), top: f(30), fontSize: f(22), lineHeight: f(18), gap: u(85) }}>
         <span>TLV(IS) {tlv}</span>
         <span>NYC(US) {nyc}</span>
       </div>
 
       {/* menu */}
-      <nav className="f-crux absolute z-20 flex items-center uppercase" style={{ right: u(48), top: u(30), fontSize: u(22), lineHeight: u(18), gap: u(56) }}>
+      <nav className="f-crux absolute z-20 flex items-center uppercase" style={{ right: u(48), top: f(30), fontSize: f(22), lineHeight: f(18), gap: u(56) }}>
         {NAV.map(([label, href], i) => (
-          <a key={label} href={href} className="relative flex items-center" style={{ gap: u(8) }}>
-            {i === 0 && <span className="bg-lilac" style={{ width: u(7), height: u(7) }} />}
+          <a key={label} href={href} className="relative flex items-center" style={{ gap: f(8) }}>
+            {i === 0 && <span className="bg-lilac" style={{ width: f(7), height: f(7) }} />}
             <GlitchText text={label.toUpperCase()} />
           </a>
         ))}
       </nav>
 
       {/* title */}
-      <div className="absolute inset-x-0 z-20 text-center" style={{ top: u(290) }}>
-        <div className="font-medium" style={{ fontSize: u(45.34), lineHeight: u(39), letterSpacing: u(-1.36) }}>
+      <div className="absolute inset-x-0 z-20 text-center" style={{ top: f(290) }}>
+        <div className="font-medium" style={{ fontSize: f(45.34), lineHeight: f(39), letterSpacing: f(-1.36) }}>
           Futureproof 2026
         </div>
-        <h1 className="font-medium whitespace-nowrap" style={{ fontSize: u(140.5), lineHeight: u(119), letterSpacing: u(-4.21), marginTop: u(14) }}>
-          <span className="bg-plum text-lilac" style={{ padding: `${u(5)} ${u(4)}`, marginRight: u(16) }}>Build</span>
+        <h1 className="font-medium whitespace-nowrap" style={{ fontSize: f(140.5), lineHeight: f(119), letterSpacing: f(-4.21), marginTop: f(14) }}>
+          <span className="bg-plum text-lilac" style={{ padding: `${f(5)} ${f(4)}`, marginRight: f(16) }}>Build</span>
           What’s{" "}
           <span className="relative inline-block">
             Next
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/h-ellipse.svg" alt="" className="pointer-events-none absolute max-w-none" style={{ left: `calc(50% + ${u(43)})`, top: "50%", width: u(436), height: u(180), transform: "translate(-50%,-50%)" }} />
+            <img src="/img/h-ellipse.svg" alt="" className="pointer-events-none absolute max-w-none" style={{ left: `calc(50% + ${f(43)})`, top: "50%", width: f(436), height: f(180), transform: "translate(-50%,-50%)" }} />
           </span>
         </h1>
       </div>
 
-      <p className="absolute z-20 text-center" style={{ left: u(587), top: u(521), width: u(746), fontSize: u(20), lineHeight: u(26) }}>
+      <p className="absolute z-20 text-center" style={{ ...absC(587, 521, 746), fontSize: f(20), lineHeight: f(26) }}>
         48 hours to explore bold ideas, experiment with new possibilities, and turn creative thinking into something real. Work together, build fast,
         and bring your vision to life. Challenge assumptions, push boundaries, and embrace the unexpected.
       </p>
@@ -105,12 +116,12 @@ export function Hero({ logo }: { logo: string }) {
       <a
         href="#register"
         className="btn-dark group absolute z-20 flex items-center font-medium whitespace-nowrap text-white"
-        style={{ ...abs(845, 626, 229, 69), borderRadius: u(17.5), padding: `${u(9.4)} ${u(9.4)} ${u(9.4)} ${u(26.9)}`, gap: u(16), fontSize: u(21), justifyContent: "space-between" }}
+        style={{ ...absC(845, 626, 229, 69), borderRadius: f(17.5), padding: `${f(9.4)} ${f(9.4)} ${f(9.4)} ${f(26.9)}`, gap: f(16), fontSize: f(21), justifyContent: "space-between" }}
       >
         Register Now
-        <span className="flex items-center justify-center bg-white" style={{ width: u(50), height: u(50), borderRadius: u(13) }}>
+        <span className="flex items-center justify-center bg-white" style={{ width: f(50), height: f(50), borderRadius: f(13) }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/btn-arrow.svg" alt="" style={{ width: u(20), height: u(19) }} />
+          <img src="/img/btn-arrow.svg" alt="" style={{ width: f(20), height: f(19) }} />
         </span>
       </a>
 
@@ -122,21 +133,21 @@ export function Hero({ logo }: { logo: string }) {
         ["When", "December 21–22, 2026", 601],
         ["Where", "Cyera NYC Office", 987],
       ].map(([k, v, x], i) => (
-        <div key={k} className="absolute z-20" style={{ left: u(x as number), top: u(972) }}>
+        <div key={k} className="absolute z-20" style={{ left: u(x as number), top: f(972) }}>
           <div className="overflow-hidden">
-            <span className="rise f-crux uppercase text-lilac" style={{ fontSize: u(22), lineHeight: u(16), animationDelay: `${0.35 + i * 0.18}s` }}>
+            <span className="rise f-crux uppercase text-lilac" style={{ fontSize: f(22), lineHeight: f(16), animationDelay: `${0.35 + i * 0.18}s` }}>
               {k}
             </span>
           </div>
-          <div className="overflow-hidden" style={{ marginTop: u(12) }}>
-            <span className="rise font-medium whitespace-nowrap text-black" style={{ fontSize: u(20), lineHeight: u(29), animationDelay: `${0.45 + i * 0.18}s` }}>
+          <div className="overflow-hidden" style={{ marginTop: f(12) }}>
+            <span className="rise font-medium whitespace-nowrap text-black" style={{ fontSize: f(20), lineHeight: f(29), animationDelay: `${0.45 + i * 0.18}s` }}>
               {v}
             </span>
           </div>
         </div>
       ))}
 
-      <Badge style={{ ...abs(1618, 771), zIndex: 20 }} />
+      <Badge style={{ ...absR(1618, 771, 260), zIndex: 20 }} />
     </header>
   );
 }

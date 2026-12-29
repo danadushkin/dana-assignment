@@ -16,6 +16,7 @@
 
 :root {
   --u: calc(100vw / 1920);
+  --f: max(1px, var(--u));
   --font-haffer: var(--fb-haffer), system-ui, sans-serif;
   --font-season: var(--fb-season), Georgia, serif;
   --font-crux: var(--fb-crux), ui-monospace, monospace;
@@ -112,7 +113,12 @@ body {
 /* Desktop-only site: phones and small tablets see a note instead */
 .desktop-only { display: none; }
 @media (max-width: 1023px) {
-  .desktop-only { display: flex; --u: 1px; }
+  .desktop-only { display: flex; --u: 1px; --f: 1px; }
   html:has(.desktop-only), body:has(.desktop-only) { overflow: hidden; height: 100%; }
   main { visibility: hidden; }
 }
+
+/* About: the six project kinds appear one by one */
+.feat .feat-item { opacity: 0; transform: translateY(calc(18 * var(--f))); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.feat.on .feat-item { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .feat .feat-item { opacity: 1; transform: none; } }

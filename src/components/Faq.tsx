@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { abs, u } from "@/lib/u";
+import { abs, u, f } from "@/lib/u";
 import { SmallButton, Tags } from "./Bits";
 
 const GROUPS: [string, [string, string][]][] = [
@@ -22,9 +22,9 @@ const GROUPS: [string, [string, string][]][] = [
 export function Faq() {
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <section id="faq" className="relative" style={{ minHeight: u(870), paddingBottom: u(96) }}>
+    <section id="faq" className="relative" style={{ minHeight: f(870), paddingBottom: f(96) }}>
       <Tags a="FAQ" b="get_answers()" style={abs(42, 102)} />
-      <h2 style={{ ...abs(42, 151), fontSize: u(92), lineHeight: u(92), letterSpacing: u(-2.76) }}>
+      <h2 style={{ ...abs(42, 151), fontSize: f(92), lineHeight: f(92), letterSpacing: f(-2.76) }}>
         <span className="f-season block">Everything</span>
         <span className="block font-medium">
           You Need
@@ -34,11 +34,11 @@ export function Faq() {
       </h2>
       <SmallButton style={abs(42, 464)} />
 
-      <div style={{ marginLeft: u(959), width: u(919), paddingTop: u(94) }}>
+      <div style={{ marginLeft: u(959), width: u(919), paddingTop: f(94) }}>
         {GROUPS.map(([group, rows], gi) => (
-          <div key={group} style={{ marginTop: gi ? u(62) : 0 }}>
-            <div className="f-crux flex items-center uppercase text-violet" style={{ gap: u(13), fontSize: u(20), lineHeight: u(13), height: u(17), marginBottom: u(12) }}>
-              <span className="bg-violet" style={{ width: u(9), height: u(9) }} />
+          <div key={group} style={{ marginTop: gi ? f(62) : 0 }}>
+            <div className="f-crux flex items-center uppercase text-violet" style={{ gap: f(13), fontSize: f(20), lineHeight: f(13), height: f(17), marginBottom: f(12) }}>
+              <span className="bg-violet" style={{ width: f(9), height: f(9) }} />
               {group}
             </div>
             <div className="border-t border-violet">
@@ -51,22 +51,22 @@ export function Faq() {
                       aria-expanded={isOpen}
                       onClick={() => setOpen(isOpen ? null : q)}
                       className="group flex w-full cursor-pointer items-center justify-between text-left"
-                      style={{ height: u(61) }}
+                      style={{ height: f(61) }}
                     >
-                      <span className="font-medium transition-colors duration-300 group-hover:text-violet" style={{ fontSize: u(28), lineHeight: u(33), letterSpacing: u(-0.84) }}>
+                      <span className="font-medium transition-colors duration-300 group-hover:text-violet" style={{ fontSize: f(28), lineHeight: f(33), letterSpacing: f(-0.84) }}>
                         {q}
                       </span>
-                      <span className="relative text-violet" style={{ width: u(18), height: u(18) }} aria-hidden>
-                        <span className="absolute inset-x-0 top-1/2 bg-violet" style={{ height: u(1.5), transform: "translateY(-50%)" }} />
+                      <span className="relative text-violet" style={{ width: f(18), height: f(18) }} aria-hidden>
+                        <span className="absolute inset-x-0 top-1/2 bg-violet" style={{ height: f(1.5), transform: "translateY(-50%)" }} />
                         <span
                           className="absolute inset-y-0 left-1/2 bg-violet transition-transform duration-300"
-                          style={{ width: u(1.5), transform: `translateX(-50%) scaleY(${isOpen ? 0 : 1})` }}
+                          style={{ width: f(1.5), transform: `translateX(-50%) scaleY(${isOpen ? 0 : 1})` }}
                         />
                       </span>
                     </button>
                     <div className="grid transition-[grid-template-rows] duration-500 ease-out" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                       <div className="overflow-hidden">
-                        <p style={{ width: u(639), fontSize: u(16), lineHeight: u(22), padding: `${u(19)} 0 ${u(15)}` }}>{a}</p>
+                        <p style={{ width: f(639), fontSize: f(16), lineHeight: f(22), padding: `${f(19)} 0 ${f(15)}` }}>{a}</p>
                       </div>
                     </div>
                   </div>

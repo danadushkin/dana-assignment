@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
-import { abs, u, range, ease, clamp } from "@/lib/u";
+import { absC, range, ease, clamp, f } from "@/lib/u";
+
+// Inside a card everything keeps its design pixels.
+const fb = (x: number, y: number, w: number, h: number): React.CSSProperties => ({ position: "absolute", left: f(x), top: f(y), width: f(w), height: f(h) });
 import { useScrollFx } from "@/lib/useScrollFx";
 import { Tags } from "./Bits";
 
@@ -16,7 +19,7 @@ type Card = {
 };
 
 const mark = (text: string) => (
-  <span className="bg-lime" style={{ padding: `0 ${u(2)}`, margin: `0 ${u(-2)}` }}>{text}</span>
+  <span className="bg-lime" style={{ padding: `0 ${f(2)}`, margin: `0 ${f(-2)}` }}>{text}</span>
 );
 
 const CARDS: Card[] = [
@@ -75,29 +78,29 @@ export function Prizes({ loop, circle, arc }: { loop: string; circle: string; ar
 
   const at = (y: number) => y; // fold-relative already
   return (
-    <section id="prizes" ref={sec} className="grid-bg relative overflow-hidden" style={{ height: u(1148) }}>
-      <Tags a="Prizes" b="</Output:Rewards>" style={{ position: "absolute", left: "50%", top: u(92), transform: "translateX(-50%)" }} />
-      <h2 className="absolute inset-x-0 text-center" style={{ top: u(126), fontSize: u(92), lineHeight: u(83), color: "#0e0e0e" }}>
-        <span className="f-season block" style={{ letterSpacing: u(-1.84) }}>Check Out</span>
-        <span className="block font-medium" style={{ letterSpacing: u(-1.84) }}>Our Special Prizes</span>
+    <section id="prizes" ref={sec} className="grid-bg relative overflow-hidden" style={{ height: f(1148) }}>
+      <Tags a="Prizes" b="</Output:Rewards>" style={{ position: "absolute", left: "50%", top: f(92), transform: "translateX(-50%)" }} />
+      <h2 className="absolute inset-x-0 text-center" style={{ top: f(126), fontSize: f(92), lineHeight: f(83), color: "#0e0e0e" }}>
+        <span className="f-season block" style={{ letterSpacing: f(-1.84) }}>Check Out</span>
+        <span className="block font-medium" style={{ letterSpacing: f(-1.84) }}>Our Special Prizes</span>
       </h2>
 
-      <Line svg={loop} refFn={(el) => { lines.current[1] = el; }} style={abs(403, at(371), 178, 95)} />
-      <Line svg={arc} refFn={(el) => { lines.current[2] = el; }} style={abs(1193, at(323), 183, 228)} />
+      <Line svg={loop} refFn={(el) => { lines.current[1] = el; }} style={absC(403, at(371), 178, 95)} />
+      <Line svg={arc} refFn={(el) => { lines.current[2] = el; }} style={absC(1193, at(323), 183, 228)} />
 
       {CARDS.map((c, i) => (
         <div
           key={c.n}
           ref={(el) => { cards.current[i] = el; }}
           className="absolute border-ink bg-paper will-change-transform"
-          style={{ ...abs(c.x, c.y, 433, 433), borderWidth: u(1.27), borderStyle: "solid" }}
+          style={{ ...absC(c.x, c.y, 433, 433), borderWidth: f(1.27), borderStyle: "solid" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/img/${c.deco[0]}`} alt="" className="pointer-events-none" style={abs(c.deco[1], c.deco[2], c.deco[3], c.deco[4])} />
-          {c.rank === 0 && <Line svg={circle} refFn={(el) => { lines.current[0] = el; }} style={abs(-24, -23, 127, 146)} />}
-          <div className="f-season absolute" style={{ left: u(30), top: u(30), fontSize: u(71.1), lineHeight: u(71), letterSpacing: u(-0.71) }}>{c.n}</div>
-          <div className="absolute font-medium" style={{ left: u(30), top: u(128), fontSize: u(30), lineHeight: u(30), letterSpacing: u(-0.6) }}>{c.title}</div>
-          <p className="absolute" style={{ left: u(30), top: u(c.bodyTop), width: u(c.rank === 0 ? 366 : 345), fontSize: u(20), lineHeight: u(26) }}>{c.body}</p>
+          <img src={`/img/${c.deco[0]}`} alt="" className="pointer-events-none" style={fb(c.deco[1], c.deco[2], c.deco[3], c.deco[4])} />
+          {c.rank === 0 && <Line svg={circle} refFn={(el) => { lines.current[0] = el; }} style={fb(-24, -23, 127, 146)} />}
+          <div className="f-season absolute" style={{ left: f(30), top: f(30), fontSize: f(71.1), lineHeight: f(71), letterSpacing: f(-0.71) }}>{c.n}</div>
+          <div className="absolute font-medium" style={{ left: f(30), top: f(128), fontSize: f(30), lineHeight: f(30), letterSpacing: f(-0.6) }}>{c.title}</div>
+          <p className="absolute" style={{ left: f(30), top: f(c.bodyTop), width: f(c.rank === 0 ? 366 : 345), fontSize: f(20), lineHeight: f(26) }}>{c.body}</p>
         </div>
       ))}
     </section>

@@ -1,20 +1,20 @@
-import { u } from "@/lib/u";
+import { f } from "@/lib/u";
 
 type Item = { img: string; w: number; h: number } | { text: string; serif?: boolean };
 
 // A purple band that runs in a loop on its own, whatever the scroll.
 export function Ticker({ items, gap = 28 }: { items: Item[]; gap?: number }) {
   const row = (copy: number) => (
-    <div className="flex shrink-0 items-center" style={{ gap: u(gap), paddingRight: u(gap) }} aria-hidden={copy > 0}>
-      {[...items, ...items].map((it, i) =>
+    <div className="flex shrink-0 items-center" style={{ gap: f(gap), paddingRight: f(gap) }} aria-hidden={copy > 0}>
+      {(items.length >= 12 ? items : [...items, ...items]).map((it, i) =>
         "img" in it ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={i} src={`/img/${it.img}`} alt="" style={{ width: u(it.w), height: u(it.h) }} />
+          <img key={i} src={`/img/${it.img}`} alt="" style={{ width: f(it.w), height: f(it.h) }} />
         ) : (
           <span
             key={i}
             className={`whitespace-nowrap text-lilac ${it.serif ? "f-season" : "font-medium"}`}
-            style={it.serif ? { fontSize: u(60), lineHeight: u(51), letterSpacing: u(-0.6) } : { fontSize: u(60), lineHeight: u(60), letterSpacing: u(-3) }}
+            style={it.serif ? { fontSize: f(60), lineHeight: f(51), letterSpacing: f(-0.6) } : { fontSize: f(60), lineHeight: f(60), letterSpacing: f(-3) }}
           >
             {it.text}
           </span>
@@ -23,7 +23,7 @@ export function Ticker({ items, gap = 28 }: { items: Item[]; gap?: number }) {
     </div>
   );
   return (
-    <div className="overflow-hidden bg-plum" style={{ height: u(116) }}>
+    <div className="overflow-hidden bg-plum" style={{ height: f(116) }}>
       <div className="marquee flex h-full w-max items-center">
         {row(0)}
         {row(1)}

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { abs, u } from "@/lib/u";
+import { abs, absR, u, f } from "@/lib/u";
 import { Badge, Selected } from "./Bits";
 
 const CODE =
@@ -21,7 +21,7 @@ function Code() {
     let cw = 12;
     let lh = 30;
     const build = () => {
-      const unit = el.clientWidth / 1840;
+      const unit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1;
       const probe = document.createElement("span");
       probe.textContent = "0".repeat(100);
       probe.style.visibility = "hidden";
@@ -67,7 +67,7 @@ function Code() {
       });
       dirty.clear();
       if (active && mouse) {
-        const R = (RADIUS * el.clientWidth) / 1840;
+        const R = RADIUS * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1);
         const r0 = Math.max(0, Math.floor((mouse.y - R) / lh));
         const r1 = Math.min(lines.length - 1, Math.floor((mouse.y + R) / lh));
         for (let i = r0; i <= r1; i++) {
@@ -79,7 +79,7 @@ function Code() {
             const cx = c * cw + cw / 2;
             const ch = line[c];
             if (ch !== " " && Math.hypot(cx - mouse.x, cy - mouse.y) < R && Math.random() < 0.55) {
-              html += `<span style="color:rgba(64,63,59,.85)">${esc(NOISE[(Math.random() * NOISE.length) | 0])}</span>`;
+              html += esc(NOISE[(Math.random() * NOISE.length) | 0]);
               changed = true;
             } else html += esc(ch);
           }
@@ -113,33 +113,36 @@ function Code() {
       ref={box}
       aria-hidden
       className="f-code absolute overflow-hidden whitespace-pre select-none"
-      style={{ ...abs(40, 49, 1840, 892), fontSize: u(20), lineHeight: u(30), color: "rgba(120,119,113,.19)" }}
+      style={{ position: "absolute", left: u(40), top: f(49), width: u(1840), height: f(892), fontSize: f(20), lineHeight: f(30), color: "rgba(120,119,113,.19)" }}
     />
   );
 }
 
 export function Footer({ logo }: { logo: string }) {
-  const big = { fontSize: u(266.5), lineHeight: u(253), letterSpacing: u(-8) };
+  const big = { fontSize: f(266.5), lineHeight: f(253), letterSpacing: f(-8) };
   return (
-    <footer id="register" className="relative overflow-hidden bg-cream" style={{ height: u(1080) }}>
+    <footer id="register" className="relative overflow-hidden bg-cream" style={{ height: f(1080) }}>
       <Code />
       <div className="pointer-events-none absolute font-medium whitespace-nowrap" style={{ ...abs(22, 81), ...big }}>Ready to</div>
       <div className="pointer-events-none absolute font-medium whitespace-nowrap" style={{ ...abs(22, 330), ...big }}>Build What’s</div>
       <div className="f-season pointer-events-none absolute whitespace-nowrap text-violet" style={{ ...abs(325, 561), ...big }}>
-        <Selected pad={[-4, 22, 6, 22]} handle={24} stroke={4}>Next?</Selected>
+        <Selected pad={[-4, 22, 6, 22]} handle={24} stroke={4}>
+          {/* a little air between the x and the t so they don’t touch */}
+          Nex<span style={{ marginLeft: f(10) }}>t</span>?
+        </Selected>
       </div>
-      <Badge style={{ ...abs(1622, 644), zIndex: 2 }} />
+      <Badge style={{ ...absR(1622, 644, 260), zIndex: 2 }} />
 
-      <span className="absolute bg-violet" style={abs(42, 945, 1836, 1)} />
+      <span className="absolute bg-violet" style={{ position: "absolute", left: u(42), top: f(945), width: u(1836), height: f(1) }} />
       <a href="#top" aria-label="Back to top" style={abs(42, 960, 138, 101)} dangerouslySetInnerHTML={{ __html: logo }} />
       {[
         ["What", "Futureproof 2026", 960],
         ["When", "December 21–22, 2026", 1314],
         ["Where", "Cyera NYC Office", 1720],
       ].map(([k, v, x]) => (
-        <div key={k as string} className="absolute" style={{ left: u(x as number), top: u(984) }}>
-          <div className="f-crux uppercase text-lilac" style={{ fontSize: u(22), lineHeight: u(16) }}>{k}</div>
-          <div className="font-medium whitespace-nowrap text-black" style={{ fontSize: u(20), lineHeight: u(29), marginTop: u(12) }}>{v}</div>
+        <div key={k as string} className="absolute" style={{ ...(k === "Where" ? { right: u(42) } : { left: u(x as number) }), top: f(984) }}>
+          <div className="f-crux uppercase text-lilac" style={{ fontSize: f(22), lineHeight: f(16) }}>{k}</div>
+          <div className="font-medium whitespace-nowrap text-black" style={{ fontSize: f(20), lineHeight: f(29), marginTop: f(12) }}>{v}</div>
         </div>
       ))}
     </footer>

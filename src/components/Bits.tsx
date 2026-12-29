@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
-import { u } from "@/lib/u";
+import { f } from "@/lib/u";
 
 // Green "Register Now" disc whose ring of text turns all the time.
 export function Badge({ style }: { style?: CSSProperties }) {
   const ring = "Bring an idea • Make it real • Bring an idea • Make it real • Bring an idea • Make it real • ";
   return (
-    <a href="#register" aria-label="Register now" className="group block rounded-full" style={{ width: u(260), height: u(260), ...style }}>
+    <a href="#register" aria-label="Register now" className="group block rounded-full" style={{ width: f(260), height: f(260), ...style }}>
       <div className="relative size-full rounded-full bg-lime transition-colors duration-300 group-hover:bg-lilac">
         <svg viewBox="0 0 260 260" className="spin-slow absolute inset-0 size-full" aria-hidden>
           <defs>
@@ -17,7 +17,7 @@ export function Badge({ style }: { style?: CSSProperties }) {
         </svg>
         <div
           className="f-haffer absolute inset-0 flex items-center justify-center text-center font-medium"
-          style={{ fontSize: u(36.1), lineHeight: u(36), letterSpacing: u(-1.08) }}
+          style={{ fontSize: f(36.1), lineHeight: f(36), letterSpacing: f(-1.08) }}
         >
           Register
           <br />
@@ -30,9 +30,9 @@ export function Badge({ style }: { style?: CSSProperties }) {
 
 // The purple + lime pill pair above section headings.
 export function Tags({ a, b, style, size = 20 }: { a: string; b: string; style?: CSSProperties; size?: number }) {
-  const pill: CSSProperties = { height: u(23), padding: `0 ${u(9)}`, borderRadius: u(6), fontSize: u(size), lineHeight: 1 };
+  const pill: CSSProperties = { height: f(23), padding: `0 ${f(9)}`, borderRadius: f(6), fontSize: f(size), lineHeight: 1 };
   return (
-    <div className="f-crux flex uppercase" style={{ gap: u(4), ...style }}>
+    <div className="f-crux flex uppercase" style={{ gap: f(4), ...style }}>
       <span className="flex items-center bg-violet text-cream" style={pill}>{a}</span>
       <span className="flex items-center bg-lime text-ink" style={pill}>{b}</span>
     </div>
@@ -45,7 +45,7 @@ export function SmallButton({ style }: { style?: CSSProperties }) {
     <a
       href="#register"
       className="btn-dark f-haffer flex items-center justify-center font-medium text-cream"
-      style={{ width: u(150), height: u(53), borderRadius: u(13), fontSize: u(16), ...style }}
+      style={{ width: f(150), height: f(53), borderRadius: f(13), fontSize: f(16), ...style }}
     >
       Register Now
     </a>
@@ -58,14 +58,14 @@ export function Selected({ children, pad = [0, 0, 0, 0], handle = 11, stroke = 2
   const h = (pos: CSSProperties) => (
     <span
       className="absolute bg-cream"
-      style={{ width: u(handle), height: u(handle), border: `${u(stroke)} solid #6d2d93`, transform: "translate(-50%,-50%)", ...pos }}
+      style={{ width: f(handle), height: f(handle), border: `${f(stroke)} solid #6d2d93`, transform: "translate(-50%,-50%)", ...pos }}
     />
   );
   return (
     <span className="relative inline-block">
       <span
         className="pointer-events-none absolute"
-        style={{ top: u(-t), right: u(-r), bottom: u(-b), left: u(-l), border: `${u(stroke)} solid #6d2d93` }}
+        style={{ top: f(-t), right: f(-r), bottom: f(-b), left: f(-l), border: `${f(stroke)} solid #6d2d93` }}
       >
         {h({ left: 0, top: 0 })}
         {h({ left: "100%", top: 0 })}

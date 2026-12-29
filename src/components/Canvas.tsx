@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { u, range, ease } from "@/lib/u";
+import { u, range, ease, f } from "@/lib/u";
 import { useScrollFx, pinProgress } from "@/lib/useScrollFx";
 import { Selected } from "./Bits";
 
@@ -17,43 +17,47 @@ export function Canvas() {
   useScrollFx(track, (r, vh) => {
     const p = pinProgress(r, vh);
     const unit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--u")) || window.innerWidth / 1920;
-    const open = ease(range(p, 0, 0.22));
-    const top = 173 * unit * (1 - open);
+    // the picture starts opening while the fold is still scrolling in (less empty cream before it)
+    // and is full screen shortly after the pin starts
+    const total = r.height - vh;
+    const open = ease(range(-r.top, -0.55 * vh, 0.12 * total));
+    const fu = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1;
+    const top = 173 * fu * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
-    const rise = ease(range(p, 0.02, 0.2));
+    const rise = ease(range(p, 0.024, 0.237));
     if (over.current) {
       over.current.style.transform = `translateY(${(1 - rise) * vh}px)`;
       over.current.style.opacity = String(rise);
     }
-    const swap = range(p, 0.4, 0.51);
+    const swap = range(p, 0.474, 0.604);
     if (t1.current) {
       t1.current.style.opacity = String(1 - swap);
-      t1.current.style.transform = `translateY(${-swap * 40 * unit}px)`;
+      t1.current.style.transform = `translateY(${-swap * 40 * fu}px)`;
     }
     if (t2.current) {
       t2.current.style.opacity = String(swap);
-      t2.current.style.transform = `translateY(${(1 - swap) * 40 * unit}px)`;
+      t2.current.style.transform = `translateY(${(1 - swap) * 40 * fu}px)`;
     }
   });
 
   const point = (x: number, y: number) => (
-    <span className="absolute rounded-full bg-cream" style={{ left: u(x), top: u(y), width: u(9), height: u(9) }} />
+    <span className="absolute rounded-full bg-cream" style={{ left: u(x), top: f(y), width: f(9), height: f(9) }} />
   );
   const dashed = (y: number) => (
-    <span className="absolute inset-x-0" style={{ top: u(y), borderTop: `${u(1.9)} dashed #f6f5f1` }} />
+    <span className="absolute inset-x-0" style={{ top: f(y), borderTop: `${f(1.9)} dashed #f6f5f1` }} />
   );
 
   return (
-    <section ref={track} className="relative" style={{ height: "420vh" }}>
+    <section ref={track} className="relative" style={{ height: "370vh" }}>
       <div className="sticky top-0 h-screen overflow-hidden bg-cream">
-        <div ref={pic} className="absolute inset-0" style={{ clipPath: `inset(${u(173)} ${u(135)} 0 ${u(135)})` }}>
+        <div ref={pic} className="absolute inset-0" style={{ clipPath: `inset(${f(173)} ${u(135)} 0 ${u(135)})` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/valley.jpg" alt="Hand-drawn green valley at sunset" className="size-full object-cover" />
         </div>
 
         <div ref={over} className="absolute inset-x-0 top-0 h-full opacity-0 will-change-transform">
-          <div className="absolute" style={{ left: u(490), top: u(206), width: u(964), height: u(668), background: "rgba(246,232,255,0.3)" }} />
+          <div className="absolute" style={{ left: u(490), top: f(206), width: u(964), height: f(668), background: "rgba(246,232,255,0.3)" }} />
           <span className="absolute inset-y-0 bg-cream" style={{ left: u(490), width: u(2) }} />
           <span className="absolute inset-y-0 bg-cream" style={{ left: u(1454), width: u(1) }} />
           {dashed(206)}
@@ -63,11 +67,11 @@ export function Canvas() {
           {point(486, 869)}
           {point(1450, 869)}
 
-          <div ref={t1} className="absolute inset-x-0 text-center text-cream" style={{ top: u(355) }}>
-            <div className="f-season" style={{ fontSize: u(40), lineHeight: u(34), letterSpacing: u(-0.8) }}>
+          <div ref={t1} className="absolute inset-x-0 text-center text-cream" style={{ top: f(355) }}>
+            <div className="f-season" style={{ fontSize: f(40), lineHeight: f(34), letterSpacing: f(-0.8) }}>
               Sketch the future
             </div>
-            <div className="font-medium" style={{ fontSize: u(120), lineHeight: u(112), letterSpacing: u(-3.6), marginTop: u(22) }}>
+            <div className="font-medium" style={{ fontSize: f(120), lineHeight: f(112), letterSpacing: f(-3.6), marginTop: f(22) }}>
               For{" "}
               <Selected pad={[0, 4, 0, 6]}>two days</Selected>
               <br />
@@ -77,7 +81,7 @@ export function Canvas() {
             </div>
           </div>
 
-          <div ref={t2} className="absolute inset-x-0 text-center text-cream opacity-0" style={{ top: u(360), fontSize: u(90), lineHeight: u(88), letterSpacing: u(-2.7) }}>
+          <div ref={t2} className="absolute inset-x-0 text-center text-cream opacity-0" style={{ top: f(360), fontSize: f(90), lineHeight: f(88), letterSpacing: f(-2.7) }}>
             <div className="f-season">Start with a canvas</div>
             <div className="font-medium">
               and turn rough

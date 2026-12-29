@@ -67,11 +67,19 @@ export default function Page() {
         <Hero logo={logo} />
         <Ticker
           items={[
+            // icon, sentence, icon, sentence... (12 items so the loop never puts two icons side by side)
             { img: "t-asterisk.webp", w: 70, h: 71 },
             { text: "Think beyond what exists.", serif: true },
             { img: "t-shift.webp", w: 99, h: 84 },
             { text: "Build what could come next." },
             { img: "t-puzzle.webp", w: 83, h: 82 },
+            { text: "Think beyond what exists.", serif: true },
+            { img: "t-asterisk.webp", w: 70, h: 71 },
+            { text: "Build what could come next." },
+            { img: "t-shift.webp", w: 99, h: 84 },
+            { text: "Think beyond what exists.", serif: true },
+            { img: "t-puzzle.webp", w: 83, h: 82 },
+            { text: "Build what could come next." },
           ]}
         />
         <Canvas />
