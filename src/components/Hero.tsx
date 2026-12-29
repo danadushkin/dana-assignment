@@ -4,26 +4,7 @@ import { abs, u } from "@/lib/u";
 import { Badge } from "./Bits";
 import { GlitchText } from "./GlitchText";
 
-// [file, x, y, w, h] in Figma frame coordinates, in Figma layer order.
-const OBJECTS: [string, number, number, number, number][] = [
-  ["h-asterisk.webp", 129, 228, 91, 91],
-  ["h-arrow-left.svg", 44, 397, 60, 135],
-  ["h-key-lime.webp", 340, 624, 106, 121],
-  ["h-folder.webp", 129, 459, 211, 193],
-  ["h-note.webp", 108, 700, 241, 165],
-  ["h-cloud.webp", 1564, 104, 320, 255],
-  ["h-curve.webp", 360, 674, 193, 208],
-  ["h-cube.webp", 1582, 440, 210, 194],
-  ["h-puzzle.webp", 1345, 635, 118, 163],
-  ["h-arrow-right.svg", 1771, 318, 84, 150],
-  ["h-hand.webp", 301, 814, 49, 61],
-  ["h-magnifier.webp", 70, 274, 134, 160],
-  ["h-pencil.webp", 1465, 733, 84, 97],
-  ["h-scribble2.svg", 1322, 797, 142, 97],
-  ["h-key-ctrl.webp", 1458, 612, 118, 111],
-  ["h-stars.webp", 58, 595, 87, 91],
-];
-// What the cursor leaves behind as it moves over the hero.
+// The hero starts empty: these objects only appear behind the cursor as it moves.
 const TRAIL = ["h-cloud.webp", "h-cube.webp", "h-puzzle.webp", "h-key-ctrl.webp", "h-key-lime.webp", "h-folder.webp", "h-curve.webp", "h-magnifier.webp", "h-asterisk.webp", "h-pencil.webp", "h-stars.webp"];
 
 const NAV: [string, string][] = [
@@ -78,10 +59,6 @@ export function Hero({ logo }: { logo: string }) {
 
   return (
     <header id="top" className="grid-bg relative overflow-hidden" style={{ height: u(1066) }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
-      {OBJECTS.map(([f, x, y, w, h]) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={f} src={`/img/${f}`} alt="" draggable={false} className="pointer-events-none select-none" style={abs(x, y, w, h)} />
-      ))}
 
       <div ref={trailRef} className="pointer-events-none absolute inset-0 z-10" />
 
@@ -133,7 +110,7 @@ export function Hero({ logo }: { logo: string }) {
         Register Now
         <span className="flex items-center justify-center bg-white" style={{ width: u(50), height: u(50), borderRadius: u(13) }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/btn-arrow.svg" alt="" className="transition-transform duration-300 group-hover:translate-x-[15%]" style={{ width: u(20), height: u(19) }} />
+          <img src="/img/btn-arrow.svg" alt="" style={{ width: u(20), height: u(19) }} />
         </span>
       </a>
 

@@ -17,16 +17,16 @@ export function Canvas() {
   useScrollFx(track, (r, vh) => {
     const p = pinProgress(r, vh);
     const unit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--u")) || window.innerWidth / 1920;
-    const open = ease(range(p, 0, 0.32));
+    const open = ease(range(p, 0, 0.22));
     const top = 173 * unit * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
-    const rise = ease(range(p, 0.08, 0.42));
+    const rise = ease(range(p, 0.05, 0.3));
     if (over.current) {
-      over.current.style.transform = `translateY(${(1 - rise) * (top + vh * 0.35)}px)`;
-      over.current.style.opacity = String(0.15 + 0.85 * rise);
+      over.current.style.transform = `translateY(${(1 - rise) * vh}px)`;
+      over.current.style.opacity = String(rise);
     }
-    const swap = range(p, 0.58, 0.74);
+    const swap = range(p, 0.4, 0.51);
     if (t1.current) {
       t1.current.style.opacity = String(1 - swap);
       t1.current.style.transform = `translateY(${-swap * 40 * unit}px)`;
@@ -45,14 +45,14 @@ export function Canvas() {
   );
 
   return (
-    <section ref={track} className="relative" style={{ height: "320vh" }}>
+    <section ref={track} className="relative" style={{ height: "420vh" }}>
       <div className="sticky top-0 h-screen overflow-hidden bg-cream">
         <div ref={pic} className="absolute inset-0" style={{ clipPath: `inset(${u(173)} ${u(135)} 0 ${u(135)})` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/valley.jpg" alt="Hand-drawn green valley at sunset" className="size-full object-cover" />
         </div>
 
-        <div ref={over} className="absolute inset-x-0 top-0 h-full will-change-transform">
+        <div ref={over} className="absolute inset-x-0 top-0 h-full opacity-0 will-change-transform">
           <div className="absolute" style={{ left: u(490), top: u(206), width: u(964), height: u(668), background: "rgba(246,232,255,0.3)" }} />
           <span className="absolute inset-y-0 bg-cream" style={{ left: u(490), width: u(2) }} />
           <span className="absolute inset-y-0 bg-cream" style={{ left: u(1454), width: u(1) }} />

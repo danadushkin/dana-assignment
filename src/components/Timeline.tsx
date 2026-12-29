@@ -44,19 +44,22 @@ export function Timeline() {
 
   useScrollFx(track, (r, vh) => {
     const p = pinProgress(r, vh);
-    // blocks drop in one by one between 5% and 85% of the pinned scroll
-    const shown = Math.floor(range(p, 0.05, 0.85) * BLOCKS.length + (p > 0.05 ? 1 : 0));
+    // Day 01's blocks drop in one by one, then the scroll holds (Day 02 already showing in grey),
+    // then Day 02 turns dark and its blocks follow.
+    const first = Math.floor(range(p, 0.04, 0.34) * DAY2_AT + (p > 0.04 ? 1 : 0));
+    const second = Math.floor(range(p, 0.6, 0.9) * (BLOCKS.length - DAY2_AT) + (p >= 0.6 ? 1 : 0));
+    const shown = Math.min(DAY2_AT, first) + second;
     blocks.current.forEach((b, i) => b?.classList.toggle("on", i < shown));
     cursors.current.forEach((c, i) => c?.classList.toggle("on", shown > CURSORS[i][6]));
-    const two = shown > DAY2_AT;
-    const twoActive = shown > DAY2_AT + 2;
+    const two = shown > DAY2_AT - 4;
+    const twoActive = second > 0;
     d2.current?.classList.toggle("on", two);
     d2.current?.classList.toggle("active", twoActive);
     d1.current?.classList.toggle("dim", twoActive);
   });
 
   return (
-    <section id="timeline" ref={track} className="relative" style={{ height: `calc(${u(923)} + 150vh)` }}>
+    <section id="timeline" ref={track} className="relative" style={{ height: `calc(${u(923)} + 210vh)` }}>
       <style>{`
         .tl-block{opacity:0;transform:translateY(${u(14)}) scale(.92);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
         .tl-block.on{opacity:1;transform:none}

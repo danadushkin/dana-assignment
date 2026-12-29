@@ -97,8 +97,8 @@ export function About({ ellipse }: { ellipse: string }) {
             </span>
           </div>
         </Drag>
-        <Drag style={at(303, 3731)}><Img f="b-note2.webp" w={124} h={78} /></Drag>
-        <Drag style={at(883, 3829)}><Img f="b-note1.webp" w={225} h={162} /></Drag>
+        <Drag style={at(299, 3740)}><Img f="b-note2.webp" w={124} h={78} /></Drag>
+        <Drag style={at(879, 3838)}><Img f="b-note1.webp" w={225} h={162} /></Drag>
       </div>
 
       {/* about copy */}
@@ -116,7 +116,7 @@ export function About({ ellipse }: { ellipse: string }) {
       <SmallButton style={abs(1337, 559)} />
 
       {/* six kinds of projects */}
-      <div className="absolute inset-x-0 grid grid-cols-3" style={{ top: u(845) }}>
+      <div className="absolute inset-x-0 grid grid-cols-3" style={{ top: u(845), borderTop: `${u(1.27)} solid #e8c6ff` }}>
         {FEATURES.map(([icon, title, body]) => (
           <div key={title} className="flex items-start" style={{ height: u(163.5), padding: `${u(46)} 0 0 ${u(56)}`, gap: u(28), borderRight: `${u(1.27)} solid #e8c6ff`, borderBottom: `${u(1.27)} solid #e8c6ff` }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -12,7 +12,7 @@ export function GlitchText({ text }: { text: string }) {
     if (!el) return;
     cancelAnimationFrame(busy.current);
     const start = performance.now();
-    const dur = 450;
+    const dur = 950;
     const tick = (now: number) => {
       const t = (now - start) / dur;
       const done = Math.floor(t * text.length);

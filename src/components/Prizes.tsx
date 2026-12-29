@@ -61,12 +61,12 @@ export function Prizes({ loop, circle, arc }: { loop: string; circle: string; ar
     const q = clamp((vh - r.top) / r.height);
     cards.current.forEach((c, i) => {
       if (!c) return;
-      const t = ease(range(q, 0.22 + 0.13 * CARDS[i].rank, 0.5 + 0.13 * CARDS[i].rank));
+      const t = ease(range(q, 0.32 + 0.12 * CARDS[i].rank, 0.58 + 0.12 * CARDS[i].rank));
       c.style.transform = `translateY(${(1 - t) * 45}vh)`;
       c.style.opacity = String(clamp(t * 1.6));
     });
     // circle round "1.", then the loop on the left, then the arc on the right
-    const spans: [number, number][] = [[0.5, 0.72], [0.36, 0.56], [0.62, 0.86]];
+    const spans: [number, number][] = [[0.58, 0.78], [0.46, 0.64], [0.7, 0.92]];
     lines.current.forEach((l, i) => {
       const t = range(q, spans[i][0], spans[i][1]);
       l?.querySelectorAll("path").forEach((p) => (p.style.strokeDashoffset = String(1 - t)));
