@@ -108,3 +108,11 @@ body {
   .spin-slow, .marquee { animation: none; }
   .rise, .fade-up { animation-duration: 0.01s; }
 }
+
+/* Desktop-only site: phones and small tablets see a note instead */
+.desktop-only { display: none; }
+@media (max-width: 1023px) {
+  .desktop-only { display: flex; --u: 1px; }
+  html:has(.desktop-only), body:has(.desktop-only) { overflow: hidden; height: 100%; }
+  main { visibility: hidden; }
+}
