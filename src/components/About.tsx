@@ -81,11 +81,13 @@ const Img = ({ f: file, w, h }: { f: string; w: number; h: number }) => (
 
 const caption = (a: string, b: string, w: number) => (
   <div
-    className="f-crux flex justify-between uppercase text-stone"
+    // Crux is never under 20px (Dana), twice the design's 10px, so the two labels no longer fit
+    // side by side under the picture: stacked instead, left-aligned with it
+    className="f-crux flex flex-col whitespace-nowrap uppercase text-stone"
     style={{
-      width: f(w),
+      minWidth: f(w),
       fontSize: crux(10),
-      lineHeight: 0.6,
+      lineHeight: 1,
       marginTop: f(6),
     }}
   >

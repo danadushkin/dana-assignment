@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Hero } from "@/components/Hero";
 import { Ticker } from "@/components/Ticker";
+import { CodeTicker } from "@/components/CodeTicker";
 import { Canvas } from "@/components/Canvas";
 import { About } from "@/components/About";
 import { Timeline } from "@/components/Timeline";
@@ -58,7 +59,7 @@ export default function Page() {
         </p>
         <span
           className="f-crux uppercase text-violet"
-          style={{ fontSize: 18, marginTop: 28 }}
+          style={{ fontSize: 20, marginTop: 28 }}
         >
           &lt;/desktop_only&gt;
         </span>
@@ -91,20 +92,7 @@ export default function Page() {
           arc={svg("p-arc.svg")}
         />
         <Faq />
-        <Ticker
-          gap={29}
-        light
-          items={[
-            { img: "t2-rocket.webp", w: 72, h: 85 },
-            { text: "Bring an idea", serif: true },
-            { img: "t2-curve.webp", w: 86, h: 93 },
-            { text: "Find your team" },
-            { img: "t2-puzzle.webp", w: 64, h: 73 },
-            { text: "Make it real", serif: true },
-            { img: "t2-brick.webp", w: 74, h: 85 },
-            { text: "Register Now" },
-          ]}
-        />
+        <CodeTicker />
         <Footer logo={logo} />
       </main>
     </>

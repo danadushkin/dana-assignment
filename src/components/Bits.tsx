@@ -30,7 +30,7 @@ export function Badge({ style }: { style?: CSSProperties }) {
 
 // The purple + lime pill pair above section headings.
 export function Tags({ a, b, style, size = 20 }: { a: string; b: string; style?: CSSProperties; size?: number }) {
-  const pill: CSSProperties = { height: f(23), padding: `0 ${f(9)}`, borderRadius: f(6), fontSize: crux(size), lineHeight: 1 };
+  const pill: CSSProperties = { height: `max(23px, ${f(23)})`, padding: `0 ${f(9)}`, borderRadius: f(6), fontSize: crux(size), lineHeight: 1 };
   return (
     <div className="f-crux flex uppercase" style={{ gap: f(4), ...style }}>
       <span className="flex items-center bg-violet text-cream" style={pill}>{a}</span>

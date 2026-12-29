@@ -53,7 +53,7 @@ export function Faq() {
                       className="group flex w-full cursor-pointer items-center justify-between text-left"
                       style={{ height: f(61) }}
                     >
-                      <span className="font-medium transition-colors duration-300 group-hover:text-violet" style={{ fontSize: f(28), lineHeight: f(33), letterSpacing: f(-0.84) }}>
+                      <span className="font-medium" style={{ fontSize: f(28), lineHeight: f(33), letterSpacing: f(-0.84) }}>
                         {q}
                       </span>
                       <span className="relative text-violet" style={{ width: f(18), height: f(18) }} aria-hidden>

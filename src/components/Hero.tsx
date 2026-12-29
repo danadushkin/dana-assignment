@@ -1,11 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { abs, absC, absR, u, f, crux, body, bodyW } from "@/lib/u";
+import { abs, absR, u, f, crux, body } from "@/lib/u";
 import { Badge } from "./Bits";
 import { GlitchText } from "./GlitchText";
 
-// The hero starts empty: these objects only appear behind the cursor as it moves,
-// half of them under the text and half over it.
+// The hero starts empty: these objects only appear behind the cursor as it moves (over the text).
 const TRAIL = ["h-cloud.webp", "h-cube.webp", "h-puzzle.webp", "h-key-ctrl.webp", "h-key-lime.webp", "h-folder.webp", "h-curve.webp", "h-magnifier.webp", "h-asterisk.webp", "h-pencil.webp", "h-stars.webp"];
 
 const NAV: [string, string][] = [
@@ -36,9 +35,9 @@ function useClock() {
 export function Hero({ logo }: { logo: string }) {
   const { tlv, nyc } = useClock();
   const trailRef = useRef<HTMLDivElement>(null);
-  const backRef = useRef<HTMLDivElement>(null);
   const last = useRef<{ x: number; y: number } | null>(null);
   const n = useRef(0);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
 
   const onMove = (e: React.MouseEvent) => {
     const box = trailRef.current;
@@ -57,6 +56,13 @@ export function Hero({ logo }: { logo: string }) {
       last.current = null;
       return;
     }
+    // and none round the Register Now button, so it stays clear to click
+    const cta = ctaRef.current?.getBoundingClientRect();
+    const pad = 70 * fu;
+    if (cta && e.clientX > cta.left - pad && e.clientX < cta.right + pad && e.clientY > cta.top - pad && e.clientY < cta.bottom + pad) {
+      last.current = null;
+      return;
+    }
     const step = r.width * 0.06;
     if (last.current && Math.hypot(x - last.current.x, y - last.current.y) < step) return;
     last.current = { x, y };
@@ -66,15 +72,13 @@ export function Hero({ logo }: { logo: string }) {
     img.draggable = false;
     const size = r.width * (0.065 + Math.random() * 0.035);
     img.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${size}px;height:auto;pointer-events:none;--r:${(Math.random() * 40 - 20).toFixed(1)}deg;animation:trail 1.1s cubic-bezier(.22,1,.36,1) forwards`;
-    // every other object goes behind the title/text, the rest in front
-    (n.current % 2 ? box : backRef.current ?? box).appendChild(img);
+    box.appendChild(img);
     setTimeout(() => img.remove(), 1150);
   };
 
   return (
     <header id="top" className="grid-bg relative overflow-hidden" style={{ height: f(1066) }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
 
-      <div ref={backRef} className="pointer-events-none absolute inset-0 z-10" />
       <div ref={trailRef} className="pointer-events-none absolute inset-0 z-30" />
 
       {/* logo */}
@@ -87,7 +91,7 @@ export function Hero({ logo }: { logo: string }) {
       </div>
 
       {/* menu */}
-      <nav className="f-crux absolute z-20 flex items-center uppercase" style={{ right: u(48), top: f(30), fontSize: `max(22px, ${f(22)})`, lineHeight: f(18), gap: u(56) }}>
+      <nav className="f-crux absolute z-20 flex items-center uppercase" style={{ right: u(48), top: f(30), fontSize: `max(22px, ${f(22)})`, lineHeight: f(18), gap: u(56) /* menu: 22 at least */ }}>
         {NAV.map(([label, href], i) => (
           <a key={label} href={href} className="relative flex items-center" style={{ gap: f(8) }}>
             {i === 0 && <span className="bg-lilac" style={{ width: f(7), height: f(7) }} />}
@@ -112,22 +116,27 @@ export function Hero({ logo }: { logo: string }) {
         </h1>
       </div>
 
-      <p className="absolute z-20 text-center" style={{ ...absC(587, 521, 746), width: bodyW(746, 20), left: `calc(50% - ${bodyW(746, 20)} / 2)`, fontSize: body(20), lineHeight: 1.4 }}>
-        48 hours to explore bold ideas, experiment with new possibilities, and turn creative thinking into something real. Work together, build fast,
-        and bring your vision to life. Challenge assumptions, push boundaries, and embrace the unexpected.
-      </p>
+      {/* paragraph + button in one column: the paragraph is 20px / 30px on every screen (Dana),
+          so the button follows it instead of sitting at a fixed height */}
+      <div className="absolute z-20 flex flex-col items-center" style={{ left: "50%", top: f(521), transform: "translateX(-50%)" }}>
+        <p className="text-center" style={{ width: `max(746px, ${f(746)})`, fontSize: `max(20px, ${f(20)})`, lineHeight: 1.5 }}>
+          48 hours to explore bold ideas, experiment with new possibilities, and turn creative thinking into something real. Work together, build fast,
+          and bring your vision to life. Challenge assumptions, push boundaries, and embrace the unexpected.
+        </p>
 
-      <a
-        href="#register"
-        className="btn-dark group absolute z-20 flex items-center font-medium whitespace-nowrap text-white"
-        style={{ ...absC(845, 626, 229, 69), borderRadius: f(17.5), padding: `${f(9.4)} ${f(9.4)} ${f(9.4)} ${f(26.9)}`, gap: f(16), fontSize: f(21), justifyContent: "space-between" }}
-      >
-        Register Now
-        <span className="flex items-center justify-center bg-white" style={{ width: f(50), height: f(50), borderRadius: f(13) }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/btn-arrow.svg" alt="" style={{ width: f(20), height: f(19) }} />
-        </span>
-      </a>
+        <a
+          ref={ctaRef}
+          href="#register"
+          className="btn-dark group flex items-center font-medium whitespace-nowrap text-white"
+          style={{ width: f(229), height: f(69), marginTop: f(27), borderRadius: f(17.5), padding: `${f(9.4)} ${f(9.4)} ${f(9.4)} ${f(26.9)}`, gap: f(16), fontSize: f(21), justifyContent: "space-between" }}
+        >
+          Register Now
+          <span className="flex items-center justify-center bg-white" style={{ width: f(50), height: f(50), borderRadius: f(13) }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/btn-arrow.svg" alt="" style={{ width: f(20), height: f(19) }} />
+          </span>
+        </a>
+      </div>
 
       {/* bottom row: lines rise one after another */}
       {/* eslint-disable-next-line @next/next/no-img-element */}

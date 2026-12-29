@@ -79,7 +79,8 @@ function Code() {
             const cx = c * cw + cw / 2;
             const ch = line[c];
             if (ch !== " " && Math.hypot(cx - mouse.x, cy - mouse.y) < R && Math.random() < 0.55) {
-              html += esc(NOISE[(Math.random() * NOISE.length) | 0]);
+              // the glitched characters come out lighter, close to white (Dana)
+              html += `<span style="color:rgba(255,255,255,.85)">${esc(NOISE[(Math.random() * NOISE.length) | 0])}</span>`;
               changed = true;
             } else html += esc(ch);
           }
@@ -113,7 +114,7 @@ function Code() {
       ref={box}
       aria-hidden
       className="f-code absolute overflow-hidden whitespace-pre select-none"
-      style={{ position: "absolute", left: u(40), top: f(49), width: u(1840), height: f(892), fontSize: crux(20), lineHeight: 1.5, color: "rgba(120,119,113,.19)" }}
+      style={{ position: "absolute", left: u(40), top: f(49), width: u(1840), height: f(892), fontSize: `max(12px, ${f(20)})`, lineHeight: 1.5, color: "rgba(120,119,113,.19)" }}
     />
   );
 }

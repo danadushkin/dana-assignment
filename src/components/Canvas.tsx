@@ -7,6 +7,9 @@ import { Selected } from "./Bits";
 // The illustration fold. Pinned while you scroll: the picture opens from a framed box to the
 // whole screen, the guides + text rise over it a little later (see-through), then only the
 // text changes while the picture stays.
+// cream above the framed picture before it opens (Figma 173; Dana: less gap under the ticker)
+const TOP = 70;
+
 export function Canvas() {
   const track = useRef<HTMLElement>(null);
   const pic = useRef<HTMLDivElement>(null);
@@ -22,7 +25,7 @@ export function Canvas() {
     const total = r.height - vh;
     const open = ease(range(-r.top, -0.55 * vh, 0.12 * total));
     const fu = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1;
-    const top = 173 * fu * (1 - open);
+    const top = TOP * fu * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
     // the picture finishes growing first (open ends at p = 0.12), then the guides + text rise
@@ -52,7 +55,7 @@ export function Canvas() {
   return (
     <section ref={track} className="relative" style={{ height: "370vh" }}>
       <div className="sticky top-0 h-screen overflow-hidden bg-cream">
-        <div ref={pic} className="absolute inset-0" style={{ clipPath: `inset(${f(173)} ${u(135)} 0 ${u(135)})` }}>
+        <div ref={pic} className="absolute inset-0" style={{ clipPath: `inset(${f(TOP)} ${u(135)} 0 ${u(135)})` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/valley.jpg" alt="Hand-drawn green valley at sunset" className="size-full object-cover" />
         </div>
