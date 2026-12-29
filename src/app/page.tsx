@@ -93,6 +93,7 @@ export default function Page() {
         <Faq />
         <Ticker
           gap={29}
+        light
           items={[
             { img: "t2-rocket.webp", w: 72, h: 85 },
             { text: "Bring an idea", serif: true },
