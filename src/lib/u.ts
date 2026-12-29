@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 // The page is drawn on the 1920px Figma frame and scales with the screen width.
 // u = one design pixel of layout. f = the same unit (kept separate so it can diverge again).
 // Dana (29/12): keep the proportional layout, but text never drops below a readable size:
-//   crux() — Coder's Crux, at least 20px (Dana: never smaller; the menu is 22);  body() — Haffer running text, at least 16px.
+//   crux() — Coder's Crux, at least 20px everywhere, the menu included (Dana);  body() — Haffer running text, at least 16px.
 export const u = (n: number) => `calc(${n} * var(--u))`;
 export const f = (n: number) => `calc(${n} * var(--f))`;
 export const crux = (n: number) => `max(20px, ${f(n)})`;

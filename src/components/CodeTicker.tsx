@@ -3,14 +3,13 @@ import { useRef } from "react";
 import { f, crux } from "@/lib/u";
 import { useScrollFx } from "@/lib/useScrollFx";
 
-// Ticker 03E (Figma 318:28679): three rows of <code tags/> on plum. The rows only move with the
+// Ticker 03E (Figma 318:28679): two rows of <code tags/> on plum. The rows only move with the
 // scroll, each one the other way from the row above it.
 const TAGS = ["Bring an idea", "Find your team", "Make it real", "Register Now"];
 const SET = 784; // design px: one run of the four tags in Figma (the real run is measured)
 const ROWS = [
-  { y: 8, x: -10, bracket: "text-lilac", label: "text-lilac-soft", dir: -1 },
-  { y: 42, x: -260, bracket: "text-lime", label: "text-lime", dir: 1 },
-  { y: 76, x: -470, bracket: "text-lilac", label: "text-lilac-soft", dir: -1 },
+  { y: 8, x: -10, bracket: "text-cream", label: "text-lilac-soft", dir: -1 },
+  { y: 42, x: -260, bracket: "text-cream", label: "text-lime", dir: 1 },
 ];
 const COPIES = 5; // enough runs to cover a 1920 screen plus a full period of travel
 const SPEED = 0.45; // screen px of sideways travel per px of scroll
@@ -34,7 +33,7 @@ export function CodeTicker() {
   });
 
   return (
-    <div ref={band} aria-hidden className="relative overflow-hidden bg-plum" style={{ height: f(116) }}>
+    <div ref={band} aria-hidden className="relative overflow-hidden bg-plum" style={{ height: f(84) }}>
       {ROWS.map((row, i) => (
         <div
           key={row.y}

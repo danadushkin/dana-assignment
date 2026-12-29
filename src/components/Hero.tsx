@@ -103,7 +103,7 @@ export function Hero({ logo }: { logo: string }) {
       <nav
         ref={navRef}
         className="site-nav f-crux fixed z-50 flex items-center uppercase"
-        style={{ right: `calc(${u(48)} - ${f(16)})`, top: `calc(${f(30)} - ${f(10)})`, padding: `${f(10)} ${f(16)}`, borderRadius: f(10), fontSize: `max(22px, ${f(22)})`, lineHeight: f(18), gap: u(56) /* menu: 22 at least */ }}
+        style={{ right: `calc(${u(48)} - ${f(16)})`, top: `calc(${f(30)} - ${f(10)})`, padding: `${f(10)} ${f(16)}`, borderRadius: f(10), fontSize: crux(22), lineHeight: f(18), gap: u(56) /* 22 in the design, never under 20 */ }}
       >
         {NAV.map(([label, href], i) => (
           <a key={label} href={href} className="relative flex items-center" style={{ gap: f(8) }}>
