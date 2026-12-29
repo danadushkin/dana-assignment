@@ -1,11 +1,110 @@
 @import "tailwindcss";
 
+/* Dana's palette from the Figma file */
+@theme {
+  --color-ink: #160923;
+  --color-cream: #f6f5f1;
+  --color-plum: #441363;
+  --color-violet: #6d2d93;
+  --color-lilac: #d28eff;
+  --color-lilac-soft: #e8c6ff;
+  --color-lime: #bfffa2;
+  --color-coral: #ff978b;
+  --color-paper: #fbfbfb;
+  --color-stone: #787771;
+}
+
 :root {
-  --bg: #ffffff;
-  --fg: #000000;
+  --u: calc(100vw / 1920);
+  --font-haffer: "Haffer", "Haffer VF", var(--fb-haffer), system-ui, sans-serif;
+  --font-season: "Season Mix", "Season Mix VF", var(--fb-season), Georgia, serif;
+  --font-crux: "Coder's Crux", var(--fb-crux), ui-monospace, monospace;
+  --font-code: "Geist Mono", var(--fb-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-haffer);
+  overflow-x: hidden;
+}
+
+.f-haffer { font-family: var(--font-haffer); }
+.f-season { font-family: var(--font-season); }
+.f-crux { font-family: var(--font-crux); }
+.f-code { font-family: var(--font-code); }
+
+/* The 24px grid the hero and prizes sit on */
+.grid-bg {
+  background-color: var(--color-cream);
+  background-image:
+    linear-gradient(to right, #e3e2db 1px, transparent 1px),
+    linear-gradient(to bottom, #e3e2db 1px, transparent 1px);
+  background-size: calc(24 * var(--u)) calc(24 * var(--u));
+  background-position: calc(20 * var(--u)) calc(20 * var(--u));
+}
+.grid-bg-lilac {
+  background-color: #faf0ff;
+  background-image:
+    linear-gradient(to right, #f1d6ff 1px, transparent 1px),
+    linear-gradient(to bottom, #f1d6ff 1px, transparent 1px);
+  background-size: calc(24.2 * var(--u)) calc(24.2 * var(--u));
+}
+
+/* Dark buttons and anything dark that reacts to the mouse: black -> dark purple */
+.btn-dark {
+  background: var(--color-ink);
+  transition: background-color 0.25s ease;
+}
+.btn-dark:hover {
+  background: var(--color-plum);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin 22s linear infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+
+/* Hero bottom row: each line slides up out of a mask, one after another */
+@keyframes rise {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+.rise {
+  display: block;
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(calc(30 * var(--u))); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up {
+  animation: fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hero cursor trail */
+@keyframes trail {
+  0% { transform: translate(-50%, -50%) scale(0.2) rotate(var(--r)); opacity: 0; }
+  15% { transform: translate(-50%, -50%) scale(1) rotate(var(--r)); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.85) rotate(var(--r)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow, .marquee { animation: none; }
+  .rise, .fade-up { animation-duration: 0.01s; }
 }
