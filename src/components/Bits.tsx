@@ -6,17 +6,17 @@ export function Badge({ style }: { style?: CSSProperties }) {
   const ring = "Bring an idea • Make it real • Bring an idea • Make it real • Bring an idea • Make it real • ";
   return (
     <a href="#register" aria-label="Register now" className="group block rounded-full" style={{ width: f(260), height: f(260), ...style }}>
-      <div className="relative size-full rounded-full bg-lime transition-colors duration-300 group-hover:bg-lilac">
+      <div className="relative size-full rounded-full bg-lime transition-colors duration-300 group-hover:bg-plum">
         <svg viewBox="0 0 260 260" className="spin-slow absolute inset-0 size-full" aria-hidden>
           <defs>
             <path id="badge-ring" d="M130,130 m-101,0 a101,101 0 1,1 202,0 a101,101 0 1,1 -202,0" />
           </defs>
-          <text className="f-season" fontSize="15.6" letterSpacing="1.9" fill="#160923">
+          <text className="f-season fill-ink transition-colors duration-300 group-hover:fill-white" fontSize="15.6" letterSpacing="1.9">
             <textPath href="#badge-ring" textLength="630" lengthAdjust="spacing">{ring}</textPath>
           </text>
         </svg>
         <div
-          className="f-haffer absolute inset-0 flex items-center justify-center text-center font-medium"
+          className="f-haffer absolute inset-0 flex items-center justify-center text-center font-medium transition-colors duration-300 group-hover:text-white"
           style={{ fontSize: f(36.1), lineHeight: f(36), letterSpacing: f(-1.08) }}
         >
           Register

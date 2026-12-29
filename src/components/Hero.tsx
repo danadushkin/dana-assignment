@@ -38,6 +38,14 @@ export function Hero({ logo }: { logo: string }) {
   const last = useRef<{ x: number; y: number } | null>(null);
   const n = useRef(0);
   const ctaRef = useRef<HTMLAnchorElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const on = () => navRef.current?.classList.toggle("scrolled", window.scrollY > 40);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
 
   const onMove = (e: React.MouseEvent) => {
     const box = trailRef.current;
@@ -91,10 +99,16 @@ export function Hero({ logo }: { logo: string }) {
       </div>
 
       {/* menu */}
-      <nav className="f-crux absolute z-20 flex items-center uppercase" style={{ right: u(48), top: f(30), fontSize: `max(22px, ${f(22)})`, lineHeight: f(18), gap: u(56) /* menu: 22 at least */ }}>
+      {/* the menu stays on screen (sticky); once the page scrolls it gets a cream backing so it reads over any fold */}
+      <nav
+        ref={navRef}
+        className="site-nav f-crux fixed z-50 flex items-center uppercase"
+        style={{ right: `calc(${u(48)} - ${f(16)})`, top: `calc(${f(30)} - ${f(10)})`, padding: `${f(10)} ${f(16)}`, borderRadius: f(10), fontSize: `max(22px, ${f(22)})`, lineHeight: f(18), gap: u(56) /* menu: 22 at least */ }}
+      >
         {NAV.map(([label, href], i) => (
           <a key={label} href={href} className="relative flex items-center" style={{ gap: f(8) }}>
-            {i === 0 && <span className="bg-lilac" style={{ width: f(7), height: f(7) }} />}
+            {/* nudged up so it sits on the middle of the capitals, not of the line box (measured) */}
+            {i === 0 && <span className="bg-lilac" style={{ width: f(7), height: f(7), transform: "translateY(-0.057em)" }} />}
             <GlitchText text={label.toUpperCase()} />
           </a>
         ))}
