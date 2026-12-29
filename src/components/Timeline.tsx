@@ -55,7 +55,6 @@ export function Timeline() {
     const twoActive = second > 0;
     d2.current?.classList.toggle("on", two);
     d2.current?.classList.toggle("active", twoActive);
-    d1.current?.classList.toggle("dim", twoActive);
   });
 
   return (

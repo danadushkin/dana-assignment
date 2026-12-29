@@ -79,7 +79,7 @@ function Code() {
             const cx = c * cw + cw / 2;
             const ch = line[c];
             if (ch !== " " && Math.hypot(cx - mouse.x, cy - mouse.y) < R && Math.random() < 0.55) {
-              html += esc(NOISE[(Math.random() * NOISE.length) | 0]);
+              html += `<span style="color:rgba(64,63,59,.85)">${esc(NOISE[(Math.random() * NOISE.length) | 0])}</span>`;
               changed = true;
             } else html += esc(ch);
           }
@@ -125,7 +125,7 @@ export function Footer({ logo }: { logo: string }) {
       <Code />
       <div className="pointer-events-none absolute font-medium whitespace-nowrap" style={{ ...abs(22, 81), ...big }}>Ready to</div>
       <div className="pointer-events-none absolute font-medium whitespace-nowrap" style={{ ...abs(22, 330), ...big }}>Build What’s</div>
-      <div className="f-season pointer-events-none absolute whitespace-nowrap text-violet" style={{ ...abs(325, 561), ...big, fontWeight: 500 }}>
+      <div className="f-season pointer-events-none absolute whitespace-nowrap text-violet" style={{ ...abs(325, 561), ...big }}>
         <Selected pad={[-4, 22, 6, 22]} handle={24} stroke={4}>Next?</Selected>
       </div>
       <Badge style={{ ...abs(1622, 644), zIndex: 2 }} />

@@ -16,9 +16,9 @@
 
 :root {
   --u: calc(100vw / 1920);
-  --font-haffer: "Haffer", "Haffer VF", var(--fb-haffer), system-ui, sans-serif;
-  --font-season: "Season Mix", "Season Mix VF", var(--fb-season), Georgia, serif;
-  --font-crux: "Coder's Crux", var(--fb-crux), ui-monospace, monospace;
+  --font-haffer: var(--fb-haffer), system-ui, sans-serif;
+  --font-season: var(--fb-season), Georgia, serif;
+  --font-crux: var(--fb-crux), ui-monospace, monospace;
   --font-code: "Geist Mono", var(--fb-mono), ui-monospace, monospace;
 }
 
@@ -34,7 +34,7 @@ body {
 }
 
 .f-haffer { font-family: var(--font-haffer); }
-.f-season { font-family: var(--font-season); }
+.f-season { font-family: var(--font-season); font-weight: 420; } /* Season Mix VF: Regular is 420, Medium 580 */
 .f-crux { font-family: var(--font-crux); }
 .f-code { font-family: var(--font-code); }
 

@@ -60,7 +60,7 @@ export function Hero({ logo }: { logo: string }) {
   return (
     <header id="top" className="grid-bg relative overflow-hidden" style={{ height: u(1066) }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
 
-      <div ref={trailRef} className="pointer-events-none absolute inset-0 z-10" />
+      <div ref={trailRef} className="pointer-events-none absolute inset-0 z-30" />
 
       {/* logo */}
       <a href="#top" aria-label="Futureproof 2026" style={abs(25, 19, 169, 124)} className="z-20" dangerouslySetInnerHTML={{ __html: logo }} />
@@ -97,7 +97,7 @@ export function Hero({ logo }: { logo: string }) {
         </h1>
       </div>
 
-      <p className="absolute z-20 text-center" style={{ left: u(584), top: u(521), width: u(753), fontSize: u(20), lineHeight: u(26) }}>
+      <p className="absolute z-20 text-center" style={{ left: u(587), top: u(521), width: u(746), fontSize: u(20), lineHeight: u(26) }}>
         48 hours to explore bold ideas, experiment with new possibilities, and turn creative thinking into something real. Work together, build fast,
         and bring your vision to life. Challenge assumptions, push boundaries, and embrace the unexpected.
       </p>

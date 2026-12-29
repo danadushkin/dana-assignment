@@ -66,7 +66,7 @@ export function Faq() {
                     </button>
                     <div className="grid transition-[grid-template-rows] duration-500 ease-out" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                       <div className="overflow-hidden">
-                        <p style={{ width: u(639), fontSize: u(16), lineHeight: u(22), padding: `${u(39)} 0 ${u(26)}` }}>{a}</p>
+                        <p style={{ width: u(639), fontSize: u(16), lineHeight: u(22), padding: `${u(19)} 0 ${u(15)}` }}>{a}</p>
                       </div>
                     </div>
                   </div>

@@ -21,7 +21,7 @@ export function Canvas() {
     const top = 173 * unit * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
-    const rise = ease(range(p, 0.05, 0.3));
+    const rise = ease(range(p, 0.02, 0.2));
     if (over.current) {
       over.current.style.transform = `translateY(${(1 - rise) * vh}px)`;
       over.current.style.opacity = String(rise);

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Newsreader, VT323 } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-// Stand-ins until the brand fonts arrive: Haffer -> Geist, Season Mix -> Newsreader,
-// Coder's Crux -> VT323. globals.css puts the real family first in each stack.
-const geist = Geist({ subsets: ["latin"], variable: "--fb-haffer" });
+// Dana’s brand fonts (fonts/), served with the site so nobody depends on a local install.
+const haffer = localFont({ src: "../../fonts/HafferUprightsVF.ttf", variable: "--fb-haffer", weight: "100 1000", display: "swap" });
+const season = localFont({ src: "../../fonts/SeasonMixUprightsVF.ttf", variable: "--fb-season", weight: "300 900", display: "swap" });
+const crux = localFont({ src: "../../fonts/CodersCrux.otf", variable: "--fb-crux", weight: "400", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--fb-mono" });
-const season = Newsreader({ subsets: ["latin"], variable: "--fb-season" });
-const crux = VT323({ subsets: ["latin"], variable: "--fb-crux", weight: "400" });
 
 // A one-page home assignment. Not for search engines: only people with the link should
 // find it (robots below + X-Robots-Tag in next.config).
@@ -22,7 +22,7 @@ const setUnit = `(function(){function s(){document.documentElement.style.setProp
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${mono.variable} ${season.variable} ${crux.variable}`}>
+    <html lang="en" className={`${haffer.variable} ${mono.variable} ${season.variable} ${crux.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: setUnit }} />
       </head>
