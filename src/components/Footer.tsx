@@ -7,7 +7,7 @@ const CODE =
   'import { idea } from "./anywhere" const team = await find(people) const hours = 48 while (hours > 0) { explore(idea) prototype({ fast: true }) test(idea) if (broken) changeDirection() } // the roadmap can wait roadmap.pause({ days: 2 }) export const next = build(idea) pitch(next).to(judges) type Future = { problem?: string possibility?: string alwaysWantedToTry: true } ';
 const NOISE = "!<>-_\\/[]{}=+*^?#%&$@01";
 const esc = (c: string) => (c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === "&" ? "&amp;" : c);
-const RADIUS = 156; // design px: a 312px circle round the cursor
+const RADIUS = 195; // design px: a 390px circle round the cursor
 
 // The code behind the closing words only glitches where the mouse is.
 function Code() {
