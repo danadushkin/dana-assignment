@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { abs, absR, u, f } from "@/lib/u";
+import { abs, absR, u, f, crux, body } from "@/lib/u";
 import { Badge, Selected } from "./Bits";
 
 const CODE =
@@ -113,7 +113,7 @@ function Code() {
       ref={box}
       aria-hidden
       className="f-code absolute overflow-hidden whitespace-pre select-none"
-      style={{ position: "absolute", left: u(40), top: f(49), width: u(1840), height: f(892), fontSize: f(20), lineHeight: f(30), color: "rgba(120,119,113,.19)" }}
+      style={{ position: "absolute", left: u(40), top: f(49), width: u(1840), height: f(892), fontSize: crux(20), lineHeight: 1.5, color: "rgba(120,119,113,.19)" }}
     />
   );
 }
@@ -141,8 +141,8 @@ export function Footer({ logo }: { logo: string }) {
         ["Where", "Cyera NYC Office", 1720],
       ].map(([k, v, x]) => (
         <div key={k as string} className="absolute" style={{ ...(k === "Where" ? { right: u(42) } : { left: u(x as number) }), top: f(984) }}>
-          <div className="f-crux uppercase text-lilac" style={{ fontSize: f(22), lineHeight: f(16) }}>{k}</div>
-          <div className="font-medium whitespace-nowrap text-black" style={{ fontSize: f(20), lineHeight: f(29), marginTop: f(12) }}>{v}</div>
+          <div className="f-crux uppercase text-lilac" style={{ fontSize: crux(22), lineHeight: f(16) }}>{k}</div>
+          <div className="font-medium whitespace-nowrap text-black" style={{ fontSize: body(20), lineHeight: 1.45, marginTop: f(12) }}>{v}</div>
         </div>
       ))}
     </footer>

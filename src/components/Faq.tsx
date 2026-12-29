@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { abs, u, f } from "@/lib/u";
+import { abs, u, f, crux, body, bodyW } from "@/lib/u";
 import { SmallButton, Tags } from "./Bits";
 
 const GROUPS: [string, [string, string][]][] = [
@@ -37,7 +37,7 @@ export function Faq() {
       <div style={{ marginLeft: u(959), width: u(919), paddingTop: f(94) }}>
         {GROUPS.map(([group, rows], gi) => (
           <div key={group} style={{ marginTop: gi ? f(62) : 0 }}>
-            <div className="f-crux flex items-center uppercase text-violet" style={{ gap: f(13), fontSize: f(20), lineHeight: f(13), height: f(17), marginBottom: f(12) }}>
+            <div className="f-crux flex items-center uppercase text-violet" style={{ gap: f(13), fontSize: crux(20), lineHeight: f(13), height: f(17), marginBottom: f(12) }}>
               <span className="bg-violet" style={{ width: f(9), height: f(9) }} />
               {group}
             </div>
@@ -66,7 +66,7 @@ export function Faq() {
                     </button>
                     <div className="grid transition-[grid-template-rows] duration-500 ease-out" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                       <div className="overflow-hidden">
-                        <p style={{ width: f(639), fontSize: f(16), lineHeight: f(22), padding: `${f(19)} 0 ${f(15)}` }}>{a}</p>
+                        <p style={{ width: bodyW(639), fontSize: body(16), lineHeight: 1.375, padding: `${f(19)} 0 ${f(15)}` }}>{a}</p>
                       </div>
                     </div>
                   </div>

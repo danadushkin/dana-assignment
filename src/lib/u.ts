@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
 
-// Two units. The page is drawn on the 1920px Figma frame:
-// u = one design pixel of horizontal layout: shrinks with the screen so the composition fits.
-// f = one design pixel of everything else (type, boxes, pictures, vertical rhythm): never below
-//     the design size (Dana: sizes must stay as designed on 14"/16" laptops), grows above 1920.
+// The page is drawn on the 1920px Figma frame and scales with the screen width.
+// u = one design pixel of layout. f = the same unit (kept separate so it can diverge again).
+// Dana (29/12): keep the proportional layout, but text never drops below a readable size:
+//   crux() — Coder's Crux / code, at least 12px;  body() — Haffer running text, at least 16px.
 export const u = (n: number) => `calc(${n} * var(--u))`;
 export const f = (n: number) => `calc(${n} * var(--f))`;
+export const crux = (n: number) => `max(12px, ${f(n)})`;
+export const body = (n: number) => `max(16px, ${f(n)})`;
 
 // Box at design coordinates: x follows the layout, y and size keep their design pixels.
 export function abs(x: number, y: number, w?: number, h?: number): CSSProperties {
@@ -44,3 +46,6 @@ export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // 0..1 progress of p between a and b.
 export const range = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 export const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+
+// Width of a box holding body() text: grows with the 16px floor so lines break as in the design.
+export const bodyW = (n: number, size = 16) => `max(${((n * 16) / size).toFixed(1)}px, ${f(n)})`;

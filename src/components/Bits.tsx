@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { f } from "@/lib/u";
+import { f, crux, body } from "@/lib/u";
 
 // Green "Register Now" disc whose ring of text turns all the time.
 export function Badge({ style }: { style?: CSSProperties }) {
@@ -30,7 +30,7 @@ export function Badge({ style }: { style?: CSSProperties }) {
 
 // The purple + lime pill pair above section headings.
 export function Tags({ a, b, style, size = 20 }: { a: string; b: string; style?: CSSProperties; size?: number }) {
-  const pill: CSSProperties = { height: f(23), padding: `0 ${f(9)}`, borderRadius: f(6), fontSize: f(size), lineHeight: 1 };
+  const pill: CSSProperties = { height: f(23), padding: `0 ${f(9)}`, borderRadius: f(6), fontSize: crux(size), lineHeight: 1 };
   return (
     <div className="f-crux flex uppercase" style={{ gap: f(4), ...style }}>
       <span className="flex items-center bg-violet text-cream" style={pill}>{a}</span>
@@ -45,7 +45,7 @@ export function SmallButton({ style }: { style?: CSSProperties }) {
     <a
       href="#register"
       className="btn-dark f-haffer flex items-center justify-center font-medium text-cream"
-      style={{ width: f(150), height: f(53), borderRadius: f(13), fontSize: f(16), ...style }}
+      style={{ width: f(150), height: f(53), borderRadius: f(13), fontSize: body(16), ...style }}
     >
       Register Now
     </a>

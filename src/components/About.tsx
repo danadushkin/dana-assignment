@@ -1,12 +1,20 @@
 "use client";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { abs, u, f } from "@/lib/u";
+import { abs, u, f, crux, body, bodyW } from "@/lib/u";
 import { SmallButton, Tags } from "./Bits";
 
 let top = 10;
 
 // Something you can pick up and move around inside the window frame.
-function Drag({ style, children, label }: { style: CSSProperties; children: ReactNode; label?: string }) {
+function Drag({
+  style,
+  children,
+  label,
+}: {
+  style: CSSProperties;
+  children: ReactNode;
+  label?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const pos = useRef({ x: 0, y: 0 });
   const onDown = (e: React.PointerEvent) => {
@@ -19,7 +27,12 @@ function Drag({ style, children, label }: { style: CSSProperties; children: Reac
     const r = el.getBoundingClientRect();
     const p0 = { ...pos.current };
     // keep the item inside the window
-    const lim = { x0: p0.x - (r.left - b.left), x1: p0.x + (b.right - r.right), y0: p0.y - (r.top - b.top), y1: p0.y + (b.bottom - r.bottom) };
+    const lim = {
+      x0: p0.x - (r.left - b.left),
+      x1: p0.x + (b.right - r.right),
+      y0: p0.y - (r.top - b.top),
+      y1: p0.y + (b.bottom - r.bottom),
+    };
     const sx = e.clientX;
     const sy = e.clientY;
     el.style.zIndex = String(++top);
@@ -43,29 +56,75 @@ function Drag({ style, children, label }: { style: CSSProperties; children: Reac
     el.addEventListener("pointercancel", up);
   };
   return (
-    <div ref={ref} onPointerDown={onDown} aria-label={label} className="cursor-grab touch-none select-none transition-[scale] duration-200" style={style}>
+    <div
+      ref={ref}
+      onPointerDown={onDown}
+      aria-label={label}
+      className="cursor-grab touch-none select-none transition-[scale] duration-200"
+      style={style}
+    >
       {children}
     </div>
   );
 }
 
-// eslint-disable-next-line @next/next/no-img-element
-const Img = ({ f: file, w, h }: { f: string; w: number; h: number }) => <img src={`/img/${file}`} alt="" draggable={false} className="block" style={{ width: f(w), height: f(h) }} />;
+const Img = ({ f: file, w, h }: { f: string; w: number; h: number }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img
+    src={`/img/${file}`}
+    alt=""
+    draggable={false}
+    className="block"
+    style={{ width: f(w), height: f(h) }}
+  />
+);
 
 const caption = (a: string, b: string, w: number) => (
-  <div className="f-crux flex justify-between uppercase text-stone" style={{ width: f(w), fontSize: f(10), lineHeight: f(6), marginTop: f(6) }}>
+  <div
+    className="f-crux flex justify-between uppercase text-stone"
+    style={{
+      width: f(w),
+      fontSize: crux(10),
+      lineHeight: 0.6,
+      marginTop: f(6),
+    }}
+  >
     <span>{a}</span>
     <span>{b}</span>
   </div>
 );
 
 const FEATURES: [string, string, string][] = [
-  ["i-0.svg", "AI experiments", "Explore AI-powered ideas, experiment with different tools, test creative possibilities."],
-  ["i-1.svg", "New product concepts", "Turn early ideas into something real, test fresh directions, show what could come next."],
-  ["i-3.svg", "Smarter internal tools", "Build smarter tools for daily work, automate the small tasks, save your team real time."],
-  ["i-4.svg", "Better workflows", "Rethink how work gets done, remove the friction, connect people and tools more easily."],
-  ["i-5.svg", "Unexpected ideas", "Bring something completely unexpected, follow your curiosity, see where it takes you."],
-  ["i-6.svg", "Beyond what exists", "Look past today’s limits, imagine what is missing, build something entirely new."],
+  [
+    "i-0.svg",
+    "AI experiments",
+    "Explore AI-powered ideas, experiment with different tools, test creative possibilities.",
+  ],
+  [
+    "i-1.svg",
+    "New product concepts",
+    "Turn early ideas into something real, test fresh directions, show what could come next.",
+  ],
+  [
+    "i-3.svg",
+    "Smarter internal tools",
+    "Build smarter tools for daily work, automate the small tasks, save your team real time.",
+  ],
+  [
+    "i-4.svg",
+    "Better workflows",
+    "Rethink how work gets done, remove the friction, connect people and tools more easily.",
+  ],
+  [
+    "i-5.svg",
+    "Unexpected ideas",
+    "Bring something completely unexpected, follow your curiosity, see where it takes you.",
+  ],
+  [
+    "i-6.svg",
+    "Beyond what exists",
+    "Look past today’s limits, imagine what is missing, build something entirely new.",
+  ],
 ];
 
 export function About({ ellipse }: { ellipse: string }) {
@@ -74,78 +133,210 @@ export function About({ ellipse }: { ellipse: string }) {
   useEffect(() => {
     const el = grid.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        el.classList.add("on");
-        io.disconnect();
-      }
-    }, { threshold: 0.35 });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add("on");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
   // window-relative coordinates: the frame sits at (0, 3515) in Figma
-  const at = (x: number, y: number): CSSProperties => ({ position: "absolute", left: u(x), top: f(y - 3515) });
+  const at = (x: number, y: number): CSSProperties => ({
+    position: "absolute",
+    left: u(x),
+    top: f(y - 3515),
+  });
   return (
-    <section id="about" className="relative" style={{ height: f(1172), borderTop: "1px solid #e8c6ff" }}>
+    <section
+      id="about"
+      className="relative"
+      style={{ height: f(1172), borderTop: "1px solid #e8c6ff" }}
+    >
       {/* the playground */}
-      <div className="grid-bg-lilac absolute overflow-hidden" style={{ left: 0, top: 0, width: u(1280), height: f(845), borderRight: `${f(1.27)} solid #e8c6ff`, borderBottom: `${f(1.27)} solid #e8c6ff` }}>
-        <Drag style={at(232, 3799)}><Img f="b-arrow-left.svg" w={81} h={172} /></Drag>
-        <Drag style={at(810, 3630)}><Img f="b-arrow-right.svg" w={118} h={122} /></Drag>
-        <Drag style={at(288, 3608)}><Img f="b-code1.webp" w={159} h={77} /></Drag>
-        <Drag style={at(940, 4020)}><Img f="b-code2.webp" w={119} h={88} /></Drag>
-        <Drag style={at(505, 3659)}><Img f="b-img1.webp" w={121} h={121} />{caption("<module 01/>", "#14379C", 121)}</Drag>
-        <Drag style={at(747, 3707)}><Img f="b-img2.webp" w={121} h={121} />{caption("<module 02/>", "#8F48D1", 121)}</Drag>
-        <Drag style={at(771, 4022)}><Img f="b-img3.webp" w={121} h={169} />{caption("<module 03/>", "#116B69", 121)}</Drag>
-        <Drag style={at(529, 4094)}><Img f="b-img4.webp" w={121} h={121} />{caption("<module 04/>", "#466ACB", 121)}</Drag>
-        <Drag style={at(682, 3581)}><Img f="b-folder1.webp" w={102} h={97} /></Drag>
-        <Drag style={at(338, 3959)}><Img f="b-folder2.webp" w={99} h={95} /></Drag>
-        <Drag style={at(827, 3752)}><Img f="b-magnifier.webp" w={74} h={89} /></Drag>
-        <Drag style={at(387, 4022)}><Img f="b-hand.webp" w={43} h={53} /></Drag>
+      <div
+        className="grid-bg-lilac absolute overflow-hidden"
+        style={{
+          left: 0,
+          top: 0,
+          width: u(1280),
+          height: f(845),
+          borderRight: `${f(1.27)} solid #e8c6ff`,
+          borderBottom: `${f(1.27)} solid #e8c6ff`,
+        }}
+      >
+        <Drag style={at(232, 3799)}>
+          <Img f="b-arrow-left.svg" w={81} h={172} />
+        </Drag>
+        <Drag style={at(810, 3630)}>
+          <Img f="b-arrow-right.svg" w={118} h={122} />
+        </Drag>
+        <Drag style={at(288, 3608)}>
+          <Img f="b-code1.webp" w={159} h={77} />
+        </Drag>
+        <Drag style={at(940, 4020)}>
+          <Img f="b-code2.webp" w={119} h={88} />
+        </Drag>
+        <Drag style={at(505, 3659)}>
+          <Img f="b-img1.webp" w={121} h={121} />
+          {caption("<module 01/>", "#14379C", 121)}
+        </Drag>
+        <Drag style={at(747, 3707)}>
+          <Img f="b-img2.webp" w={121} h={121} />
+          {caption("<module 02/>", "#8F48D1", 121)}
+        </Drag>
+        <Drag style={at(771, 4022)}>
+          <Img f="b-img3.webp" w={121} h={169} />
+          {caption("<module 03/>", "#116B69", 121)}
+        </Drag>
+        <Drag style={at(529, 4094)}>
+          <Img f="b-img4.webp" w={121} h={121} />
+          {caption("<module 04/>", "#466ACB", 121)}
+        </Drag>
+        <Drag style={at(682, 3581)}>
+          <Img f="b-folder1.webp" w={102} h={97} />
+        </Drag>
+        <Drag style={at(338, 3959)}>
+          <Img f="b-folder2.webp" w={99} h={95} />
+        </Drag>
+        <Drag style={at(827, 3752)}>
+          <Img f="b-magnifier.webp" w={74} h={89} />
+        </Drag>
+        <Drag style={at(387, 4022)}>
+          <Img f="b-hand.webp" w={43} h={53} />
+        </Drag>
         <Drag style={at(430, 3845)} label="Connected Pieces">
-          <div className="relative text-center font-medium whitespace-nowrap" style={{ width: f(364), fontSize: f(76.5), lineHeight: f(77), letterSpacing: f(-3.06), color: "#797979" }}>
+          <div
+            className="relative text-center font-medium whitespace-nowrap"
+            style={{
+              width: f(364),
+              fontSize: f(76.5),
+              lineHeight: f(77),
+              letterSpacing: f(-3.06),
+              color: "#797979",
+            }}
+          >
             Connected
             <br />
             <span className="relative inline-block">
               Pieces
-              <span className="pointer-events-none absolute" style={{ left: "50%", top: "50%", width: f(301), height: f(125), transform: "translate(-50%,-50%)" }} dangerouslySetInnerHTML={{ __html: ellipse }} />
+              <span
+                className="pointer-events-none absolute"
+                style={{
+                  left: "50%",
+                  top: "50%",
+                  width: f(301),
+                  height: f(125),
+                  transform: "translate(-50%,-50%)",
+                }}
+                dangerouslySetInnerHTML={{ __html: ellipse }}
+              />
             </span>
           </div>
         </Drag>
-        <Drag style={at(299, 3740)}><Img f="b-note2.webp" w={124} h={78} /></Drag>
-        <Drag style={at(879, 3838)}><Img f="b-note1.webp" w={225} h={162} /></Drag>
+        <Drag style={at(299, 3740)}>
+          <Img f="b-note2.webp" w={124} h={78} />
+        </Drag>
+        <Drag style={at(879, 3838)}>
+          <Img f="b-note1.webp" w={225} h={162} />
+        </Drag>
       </div>
 
       {/* about copy */}
       <Tags a="About" b="</Future_proof>" style={abs(1337, 162)} />
-      <h2 className="font-medium" style={{ ...abs(1336, 190), fontSize: f(92), lineHeight: f(87), letterSpacing: f(-2.76) }}>
+      <h2
+        className="font-medium"
+        style={{
+          ...abs(1336, 190),
+          fontSize: f(92),
+          lineHeight: f(87),
+          letterSpacing: f(-2.76),
+        }}
+      >
         What It’s
         <br />
         About
       </h2>
-      <p style={{ ...abs(1336, 398, 433), fontSize: f(16), lineHeight: f(21) }}>
-        Futureproof is Cyera’s annual hackathon — a chance to step outside the day-to-day, explore new ideas, experiment, and build. Think AI
-        experiments, new product concepts, smarter internal tools, better workflows — or something completely unexpected. Bring a problem, a
-        possibility, or something you’ve always wanted to try.
-      </p>
-      <SmallButton style={abs(1337, 559)} />
+      {/* copy + button in one column, so the button always clears the text (body text has a 16px floor) */}
+      <div style={{ ...abs(1336, 398), width: bodyW(433) }}>
+        <p style={{ fontSize: body(16), lineHeight: 1.3125 }}>
+          Futureproof is Cyera’s annual hackathon — a chance to step outside the
+          day-to-day, explore new ideas, experiment, and build. Think AI
+          experiments, new product concepts, smarter internal tools, better
+          workflows — or something completely unexpected. Bring a problem, a
+          possibility, or something you’ve always wanted to try.
+        </p>
+        <SmallButton style={{ marginTop: f(35), marginLeft: f(1) }} />
+      </div>
 
       {/* six kinds of projects */}
-      <div ref={grid} className="feat absolute inset-x-0 grid grid-cols-3" style={{ top: f(845), borderTop: `${f(1.27)} solid #e8c6ff` }}>
-        {FEATURES.map(([icon, title, body], i) => (
-          <div key={title} className="flex items-start" style={{ height: f(163.5), padding: `${f(46)} 0 0 ${u(56)}`, gap: f(28), borderRight: `${f(1.27)} solid #e8c6ff`, borderBottom: `${f(1.27)} solid #e8c6ff` }}>
-            <div className="feat-item flex items-start" style={{ gap: f(28), transitionDelay: `${i * 0.18}s` }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/img/${icon}`} alt="" style={{ width: f(67), height: f(67) }} />
-            <div style={{ width: f(353) }}>
-              <div className="font-medium" style={{ fontSize: f(16), lineHeight: f(14), letterSpacing: f(-0.4) }}>{title}</div>
-              <div style={{ fontSize: f(16), lineHeight: f(24), marginTop: f(7) }}>{body}</div>
-            </div>
+      <div
+        ref={grid}
+        className="feat absolute inset-x-0 grid grid-cols-3"
+        style={{ top: f(845), borderTop: `${f(1.27)} solid #e8c6ff` }}
+      >
+        {FEATURES.map(([icon, title, desc], i) => (
+          <div
+            key={title}
+            className="flex items-start"
+            style={{
+              height: f(163.5),
+              padding: `${f(46)} 0 0 ${u(56)}`,
+              gap: f(28),
+              borderRight: `${f(1.27)} solid #e8c6ff`,
+              borderBottom: `${f(1.27)} solid #e8c6ff`,
+            }}
+          >
+            <div
+              className="feat-item flex items-start"
+              style={{ gap: f(28), transitionDelay: `${i * 0.18}s` }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/img/${icon}`}
+                alt=""
+                style={{ width: f(67), height: f(67) }}
+              />
+              <div style={{ width: bodyW(353) }}>
+                <div
+                  className="font-medium"
+                  style={{
+                    fontSize: body(16),
+                    lineHeight: 0.875,
+                    letterSpacing: f(-0.4),
+                  }}
+                >
+                  {title}
+                </div>
+                <div
+                  style={{
+                    fontSize: body(16),
+                    lineHeight: 1.5,
+                    marginTop: f(7),
+                  }}
+                >
+                  {desc}
+                </div>
+              </div>
             </div>
           </div>
         ))}
       </div>
-      {[[633, 839], [1273, 839], [633, 1165], [1272, 1165]].map(([x, y]) => (
-        <span key={`${x}-${y}`} className="absolute bg-cream" style={{ ...abs(x, y, 13, 13), border: "1px solid #e8c6ff" }} />
+      {[
+        [633, 839],
+        [1273, 839],
+        [633, 1165],
+        [1272, 1165],
+      ].map(([x, y]) => (
+        <span
+          key={`${x}-${y}`}
+          className="absolute bg-cream"
+          style={{ ...abs(x, y, 13, 13), border: "1px solid #e8c6ff" }}
+        />
       ))}
     </section>
   );

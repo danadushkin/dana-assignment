@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 // The page is drawn on the 1920px design grid: --u is one design pixel in screen pixels.
 // Set before paint so nothing jumps; 100vw/1920 is the fallback in globals.css.
-const setUnit = `(function(){function s(){var w=document.documentElement.clientWidth/1920,d=document.documentElement.style;d.setProperty('--u',w+'px');d.setProperty('--f',Math.max(1,w)+'px')}s();addEventListener('resize',s)})()`;
+const setUnit = `(function(){function s(){var w=document.documentElement.clientWidth/1920,d=document.documentElement.style;d.setProperty('--u',w+'px');d.setProperty('--f',w+'px')}s();addEventListener('resize',s)})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

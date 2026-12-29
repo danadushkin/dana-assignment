@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { abs, absC, absR, u, f } from "@/lib/u";
+import { abs, absC, absR, u, f, crux, body } from "@/lib/u";
 import { Badge } from "./Bits";
 import { GlitchText } from "./GlitchText";
 
@@ -77,13 +77,13 @@ export function Hero({ logo }: { logo: string }) {
       <a data-topbar href="#top" aria-label="Futureproof 2026" style={abs(25, 19, 169, 124)} className="z-20" dangerouslySetInnerHTML={{ __html: logo }} />
 
       {/* clocks */}
-      <div data-topbar className="f-crux absolute z-20 flex uppercase" style={{ left: u(265), top: f(30), fontSize: f(22), lineHeight: f(18), gap: u(85) }}>
+      <div data-topbar className="f-crux absolute z-20 flex uppercase" style={{ left: u(265), top: f(30), fontSize: crux(22), lineHeight: f(18), gap: u(85) }}>
         <span>TLV(IS) {tlv}</span>
         <span>NYC(US) {nyc}</span>
       </div>
 
       {/* menu */}
-      <nav className="f-crux absolute z-20 flex items-center uppercase" style={{ right: u(48), top: f(30), fontSize: f(22), lineHeight: f(18), gap: u(56) }}>
+      <nav className="f-crux absolute z-20 flex items-center uppercase" style={{ right: u(48), top: f(30), fontSize: crux(22), lineHeight: f(18), gap: u(56) }}>
         {NAV.map(([label, href], i) => (
           <a key={label} href={href} className="relative flex items-center" style={{ gap: f(8) }}>
             {i === 0 && <span className="bg-lilac" style={{ width: f(7), height: f(7) }} />}
@@ -108,7 +108,7 @@ export function Hero({ logo }: { logo: string }) {
         </h1>
       </div>
 
-      <p className="absolute z-20 text-center" style={{ ...absC(587, 521, 746), fontSize: f(20), lineHeight: f(26) }}>
+      <p className="absolute z-20 text-center" style={{ ...absC(587, 521, 746), fontSize: body(20), lineHeight: 1.3 }}>
         48 hours to explore bold ideas, experiment with new possibilities, and turn creative thinking into something real. Work together, build fast,
         and bring your vision to life. Challenge assumptions, push boundaries, and embrace the unexpected.
       </p>
@@ -135,12 +135,12 @@ export function Hero({ logo }: { logo: string }) {
       ].map(([k, v, x], i) => (
         <div key={k} className="absolute z-20" style={{ left: u(x as number), top: f(972) }}>
           <div className="overflow-hidden">
-            <span className="rise f-crux uppercase text-lilac" style={{ fontSize: f(22), lineHeight: f(16), animationDelay: `${0.35 + i * 0.18}s` }}>
+            <span className="rise f-crux uppercase text-lilac" style={{ fontSize: crux(22), lineHeight: f(16), animationDelay: `${0.35 + i * 0.18}s` }}>
               {k}
             </span>
           </div>
           <div className="overflow-hidden" style={{ marginTop: f(12) }}>
-            <span className="rise font-medium whitespace-nowrap text-black" style={{ fontSize: f(20), lineHeight: f(29), animationDelay: `${0.45 + i * 0.18}s` }}>
+            <span className="rise font-medium whitespace-nowrap text-black" style={{ fontSize: body(20), lineHeight: 1.45, animationDelay: `${0.45 + i * 0.18}s` }}>
               {v}
             </span>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
-import { absC, range, ease, clamp, f } from "@/lib/u";
+import { absC, range, ease, clamp, f, body } from "@/lib/u";
 
 // Inside a card everything keeps its design pixels.
 const fb = (x: number, y: number, w: number, h: number): React.CSSProperties => ({ position: "absolute", left: f(x), top: f(y), width: f(w), height: f(h) });
@@ -100,7 +100,7 @@ export function Prizes({ loop, circle, arc }: { loop: string; circle: string; ar
           {c.rank === 0 && <Line svg={circle} refFn={(el) => { lines.current[0] = el; }} style={fb(-24, -23, 127, 146)} />}
           <div className="f-season absolute" style={{ left: f(30), top: f(30), fontSize: f(71.1), lineHeight: f(71), letterSpacing: f(-0.71) }}>{c.n}</div>
           <div className="absolute font-medium" style={{ left: f(30), top: f(128), fontSize: f(30), lineHeight: f(30), letterSpacing: f(-0.6) }}>{c.title}</div>
-          <p className="absolute" style={{ left: f(30), top: f(c.bodyTop), width: f(c.rank === 0 ? 366 : 345), fontSize: f(20), lineHeight: f(26) }}>{c.body}</p>
+          <p className="absolute" style={{ left: f(30), top: f(c.bodyTop), width: f(c.rank === 0 ? 366 : 345), fontSize: body(20), lineHeight: 1.3 }}>{c.body}</p>
         </div>
       ))}
     </section>

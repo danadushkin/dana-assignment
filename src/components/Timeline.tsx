@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { abs, u, range, f } from "@/lib/u";
+import { abs, u, range, f, crux, body, bodyW } from "@/lib/u";
 import type { CSSProperties } from "react";
 
 // The timeline frame is one picture: it scales as a whole with the layout (only its type keeps design size).
@@ -82,13 +82,13 @@ export function Timeline() {
 
         <div ref={d1} className="tl-day tl-day1" style={abs(42, 340, 380)}>
           <DayTitle n="01" title="Imagine & Build" />
-          <p style={{ fontSize: f(16), lineHeight: f(21), marginTop: f(14), width: f(370) }}>
+          <p style={{ fontSize: body(16), lineHeight: 1.3125, marginTop: f(14), width: bodyW(370) }}>
             Form your team, choose your challenge, and start making. Prototype fast. Test ideas. Break things. Change direction.
           </p>
         </div>
         <div ref={d2} className="tl-day tl-day2" style={abs(42, 522, 380)}>
           <DayTitle n="02" title="Build & Pitch" />
-          <p style={{ fontSize: f(16), lineHeight: f(21), marginTop: f(14), width: f(370) }}>
+          <p style={{ fontSize: body(16), lineHeight: 1.3125, marginTop: f(14), width: bodyW(370) }}>
             Turn your idea into something people can see, try, or understand. Then pitch it to the judges. No six-month plan required. Just show us what
             the future could look like.
           </p>
@@ -98,10 +98,10 @@ export function Timeline() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/tl-grid.svg" alt="" className="absolute inset-0 size-full" />
           {["00:00", "12:00", "24:00", "36:00"].map((t, i) => (
-            <span key={t} className="f-crux absolute text-violet" style={{ left: u(11 + i * 309.7), top: u(18), fontSize: f(19.1), lineHeight: f(14) }}>{t}</span>
+            <span key={t} className="f-crux absolute text-violet" style={{ left: u(11 + i * 309.7), top: u(18), fontSize: crux(19.1), lineHeight: f(14) }}>{t}</span>
           ))}
           {["DAY 01", "DAY 02"].map((t, i) => (
-            <span key={t} className="f-crux absolute text-violet" style={{ left: u(11 + i * 620), top: u(739), fontSize: f(19.1), lineHeight: f(14) }}>{t}</span>
+            <span key={t} className="f-crux absolute text-violet" style={{ left: u(11 + i * 620), top: u(739), fontSize: crux(19.1), lineHeight: f(14) }}>{t}</span>
           ))}
           <span className="absolute inset-y-0 bg-violet" style={{ left: u(618), width: u(2) }} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -112,7 +112,7 @@ export function Timeline() {
               key={i}
               ref={(el) => { blocks.current[i] = el; }}
               className="tl-block f-crux absolute flex items-center"
-              style={{ ...box(x, y, w, 54), background: bg, borderRadius: u(26.8), paddingLeft: u(21), fontSize: f(19.1) }}
+              style={{ ...box(x, y, w, 54), background: bg, borderRadius: u(26.8), paddingLeft: u(21), fontSize: crux(19.1) }}
             >
               {label}
             </div>
