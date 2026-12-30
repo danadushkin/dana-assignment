@@ -12,16 +12,9 @@ export function GlitchText({ text }: { text: string }) {
     if (!el) return;
     cancelAnimationFrame(busy.current);
     const start = performance.now();
-    const dur = 1250; // Dana: a little slower
-    let swapped = 0;
+    const dur = 650; // the original rhythm (950ms), 0.3s shorter (Dana)
     const tick = (now: number) => {
       const t = (now - start) / dur;
-      // new random letters only every ~55ms (not every frame), so the flicker is calmer
-      if (t < 1 && now - swapped < 55) {
-        busy.current = requestAnimationFrame(tick);
-        return;
-      }
-      swapped = now;
       const done = Math.floor(t * text.length);
       let html = "";
       for (let i = 0; i < text.length; i++) {

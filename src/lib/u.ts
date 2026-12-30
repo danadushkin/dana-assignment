@@ -7,7 +7,7 @@ import type { CSSProperties } from "react";
 export const u = (n: number) => `calc(${n} * var(--u))`;
 export const f = (n: number) => `calc(${n} * var(--f))`;
 // a design y measured up from a fold's bottom edge that moves up when the fold is trimmed to the screen
-export const fTrim = (n: number, v: "--hs" | "--ft") => `calc((${n} - var(${v}, 0)) * var(--f))`;
+export const fTrim = (n: number, v: "--hs" | "--hc" | "--ft") => `calc((${n} - var(${v}, 0)) * var(--f))`;
 // running text: always 16px on 24px (Dana), whatever the screen
 export const RUN = { fontSize: "16px", lineHeight: "24px" } as const;
 export const crux = (n: number) => `max(20px, ${f(n)})`;

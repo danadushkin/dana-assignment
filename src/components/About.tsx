@@ -206,7 +206,8 @@ export function About({ ellipse }: { ellipse: string }) {
         <Drag style={at(383, 4031)}>
           <Img f="b-hand.webp" w={43} h={53} />
         </Drag>
-        <Drag style={at(426, 3854)} label="Connected Pieces">
+        {/* 40px lower than Figma: the module captions are 20px (two lines) here, and must not touch it */}
+        <Drag style={at(426, 3894)} label="Connected Pieces">
           <div
             className="relative text-center font-medium whitespace-nowrap"
             style={{

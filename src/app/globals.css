@@ -24,7 +24,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto; /* menu clicks jump straight to the fold (Dana) */
 }
 
 body {
@@ -54,12 +54,15 @@ body {
     linear-gradient(to right, #f1d6ff 1px, transparent 1px),
     linear-gradient(to bottom, #f1d6ff 1px, transparent 1px);
   background-size: calc(24.2 * var(--u)) calc(24.2 * var(--u));
+  /* Figma's pattern starts at x -371, y 7 of the fold: lines at 16.18 + 24.2k, 7 + 24.2k */
+  background-position: calc(16.18 * var(--u)) calc(7 * var(--u));
 }
 
 /* Dark buttons and anything dark that reacts to the mouse: black -> dark purple */
 /* sticky menu: transparent over the hero, cream backing once the page scrolls */
+/* Figma: Crux labels carry a 0.1 outside stroke in their own colour */
+.crux-bold { -webkit-text-stroke: 0.3px currentColor; }
 .site-nav { transition: background-color 0.3s ease, box-shadow 0.3s ease; }
-.nav-square { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .site-nav.scrolled { background: rgba(246, 245, 241, 0.92); box-shadow: 0 2px 14px rgba(22, 9, 35, 0.08); backdrop-filter: blur(6px); }
 
 .btn-dark {

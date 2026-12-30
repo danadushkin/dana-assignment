@@ -62,7 +62,7 @@ export function Hero({ logo }: { logo: string }) {
       const a = links[i];
       // just left of the item's word, on its middle
       const fu = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1;
-      sq.style.transform = `translate(${a.offsetLeft - sq.offsetWidth - 8 * fu}px, -50%)`;
+      sq.style.transform = `translate(${a.offsetLeft - sq.offsetWidth - 10 * fu}px, -50%)`;
       links.forEach((l, k) => l.classList.toggle("is-active", k === i));
     };
     const on = () => {
@@ -140,7 +140,7 @@ export function Hero({ logo }: { logo: string }) {
       <a data-topbar href="#top" aria-label="Futureproof 2026" style={abs(25, 19, 169, 124)} className="z-20" dangerouslySetInnerHTML={{ __html: logo }} />
 
       {/* clocks */}
-      <div data-topbar className="f-crux absolute z-20 flex uppercase" style={{ left: u(265), top: f(30), fontSize: crux(22), lineHeight: f(18), gap: u(85) }}>
+      <div data-topbar className="f-crux crux-bold absolute z-20 flex uppercase" style={{ left: u(265), top: f(30), fontSize: crux(22), lineHeight: f(18), gap: u(85) }}>
         <span>TLV(IS) {tlv}</span>
         <span>NYC(US) {nyc}</span>
       </div>
@@ -149,8 +149,8 @@ export function Hero({ logo }: { logo: string }) {
       {/* the menu stays on screen (sticky); once the page scrolls it gets a cream backing so it reads over any fold */}
       <nav
         ref={navRef}
-        className="site-nav f-crux fixed z-50 flex items-center uppercase"
-        style={{ right: `calc(${u(48)} - ${f(16)})`, top: `calc(${f(30)} - ${f(10)})`, padding: `calc(${f(8)} + ${NAV_NUDGE}) ${f(16)} calc(${f(8)} - ${NAV_NUDGE}) ${f(31)}`, borderRadius: f(10), fontSize: crux(22), lineHeight: 1, gap: u(56) /* 22 in the design, never under 20 */ }}
+        className="site-nav f-crux crux-bold fixed z-50 flex items-center uppercase"
+        style={{ right: `calc(${u(48)} - ${f(16)})`, top: `calc(${f(30)} - ${f(10)} - ${f(2)})`, padding: `calc(${f(8)} + ${NAV_NUDGE}) ${f(16)} calc(${f(8)} - ${NAV_NUDGE}) ${f(32)}`, borderRadius: f(10), fontSize: crux(22), lineHeight: 1, gap: u(56) /* 22 in the design, never under 20 */ }}
       >
         {/* the purple square: one for the whole menu, slid next to the current section's item.
             the words are nudged inside the box (NAV_NUDGE) so its middle is the middle of the capitals */}
@@ -158,22 +158,37 @@ export function Hero({ logo }: { logo: string }) {
           ref={squareRef}
           aria-hidden
           className="nav-square absolute left-0 bg-lilac"
-          style={{ width: f(7), height: f(7), top: "50%", transform: "translate(0, -50%)" }}
+          style={{ width: f(6), height: f(6), top: "50%", transform: "translate(0, -50%)" }}
         />
         {NAV.map(([label, href]) => (
-          <a key={label} data-nav href={href} className="relative flex items-center">
+          <a
+            key={label}
+            data-nav
+            href={href}
+            className="relative flex items-center"
+            onClick={(e) => {
+              const t = document.querySelector<HTMLElement>(href);
+              if (!t) return;
+              e.preventDefault();
+              window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+              history.replaceState(null, "", href);
+            }}
+          >
             <GlitchText text={label.toUpperCase()} />
           </a>
         ))}
       </nav>
 
       {/* title */}
-      <div className="absolute inset-x-0 z-20 text-center" style={{ top: f(290) }}>
+      <div className="absolute inset-x-0 z-20 text-center" style={{ top: fTrim(290, "--hc") }}>
         <div className="font-medium" style={{ fontSize: f(45.34), lineHeight: f(39), letterSpacing: f(-1.36) }}>
           Futureproof 2026
         </div>
         <h1 className="font-medium whitespace-nowrap" style={{ fontSize: f(140.5), lineHeight: f(119), letterSpacing: f(-4.21), marginTop: f(14) }}>
-          <span className="bg-plum text-lilac" style={{ padding: `${f(5)} ${f(4)}`, marginRight: f(16) }}>Build</span>
+          <span className="relative isolate inline-block text-lilac">
+            <span aria-hidden className="absolute -z-10 bg-plum" style={{ left: f(-3), top: f(1), width: f(315), height: f(129) }} />
+            Build
+          </span>{" "}
           What’s{" "}
           <span className="relative inline-block">
             Next
@@ -185,7 +200,7 @@ export function Hero({ logo }: { logo: string }) {
 
       {/* paragraph + button in one column: the paragraph is 20px / 30px on every screen (Dana),
           so the button follows it instead of sitting at a fixed height */}
-      <div className="absolute z-20 flex flex-col items-center" style={{ left: "50%", top: f(521), transform: "translateX(-50%)" }}>
+      <div className="absolute z-20 flex flex-col items-center" style={{ left: "50%", top: fTrim(521, "--hc"), transform: "translateX(-50%)" }}>
         <p className="text-center" style={{ width: `max(746px, ${f(746)})`, fontSize: `max(20px, ${f(20)})`, lineHeight: 1.5 }}>
           48 hours to explore bold ideas, experiment with new possibilities, and turn creative thinking into something real. Work together, build fast,
           and bring your vision to life. Challenge assumptions, push boundaries, and embrace the unexpected.
@@ -215,7 +230,7 @@ export function Hero({ logo }: { logo: string }) {
       ].map(([k, v, x], i) => (
         <div key={k} className="absolute z-20" style={{ left: u(x as number), top: fTrim(972, "--hs") }}>
           <div className="overflow-hidden">
-            <span className="rise f-crux uppercase text-lilac" style={{ fontSize: crux(22), lineHeight: f(16), animationDelay: `${0.35 + i * 0.18}s` }}>
+            <span className="rise f-crux crux-bold uppercase text-lilac" style={{ fontSize: crux(22), lineHeight: f(16), animationDelay: `${0.35 + i * 0.18}s` }}>
               {k}
             </span>
           </div>

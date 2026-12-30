@@ -7,8 +7,8 @@ import { Selected } from "./Bits";
 // The illustration fold. Pinned while you scroll: the picture opens from a framed box to the
 // whole screen, the guides + text rise over it a little later (see-through), then only the
 // text changes while the picture stays.
-// cream above the framed picture before it opens (Figma 173; Dana: none, it starts right under the ticker)
-const TOP = 0;
+// cream above the framed picture before it opens (Figma 173; Dana: keep it, only smaller)
+const TOP = 70;
 
 export function Canvas() {
   const track = useRef<HTMLElement>(null);
@@ -73,13 +73,13 @@ export function Canvas() {
           {point(486, 869)}
           {point(1450, 869)}
 
-          <div ref={t1} className="absolute inset-x-0 text-center text-cream" style={{ top: f(355) }}>
-            <div className="f-season" style={{ fontSize: f(40), lineHeight: f(34), letterSpacing: f(-0.8) }}>
+          <div ref={t1} className="absolute inset-x-0 text-center text-cream" style={{ top: f(390) }}>
+            <div className="f-season" style={{ fontSize: f(32), lineHeight: f(27.2), letterSpacing: f(-0.64) }}>
               Sketch the future
             </div>
-            <div className="font-medium" style={{ fontSize: f(120), lineHeight: f(112), letterSpacing: f(-3.6), marginTop: f(22) }}>
+            <div className="font-medium" style={{ fontSize: f(90), lineHeight: f(83.7), letterSpacing: f(-2.7), marginTop: f(15) }}>
               For{" "}
-              <Selected pad={[0, 4, 0, 6]}>two days</Selected>
+              <Selected pad={[0, 3, 0, 4.5]} handle={9} stroke={1.5}>two days</Selected>
               <br />
               the roadmap
               <br />
@@ -94,7 +94,7 @@ export function Canvas() {
               <br />
               sketches into real
               <br />
-              <Selected pad={[6, 8, 6, 8]}>possibilities</Selected>
+              <Selected pad={[6, 8, 6, 8]} stroke={1.5}>possibilities</Selected>
             </div>
           </div>
         </div>
