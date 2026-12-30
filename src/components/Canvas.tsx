@@ -7,8 +7,8 @@ import { Selected } from "./Bits";
 // The illustration fold. Pinned while you scroll: the picture opens from a framed box to the
 // whole screen, the guides + text rise over it a little later (see-through), then only the
 // text changes while the picture stays.
-// cream above the framed picture before it opens (Figma 173; Dana: less gap under the ticker)
-const TOP = 70;
+// cream above the framed picture before it opens (Figma 173; Dana: none, it starts right under the ticker)
+const TOP = 0;
 
 export function Canvas() {
   const track = useRef<HTMLElement>(null);
@@ -22,14 +22,14 @@ export function Canvas() {
     const unit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--u")) || window.innerWidth / 1920;
     // the picture starts opening while the fold is still scrolling in (less empty cream before it)
     // and is full screen shortly after the pin starts
-    const total = r.height - vh;
-    const open = ease(range(-r.top, -0.55 * vh, 0.12 * total));
+    // Dana: full screen a little sooner, already done when the fold pins
+    const open = ease(range(-r.top, -0.75 * vh, -0.08 * vh));
     const fu = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1;
     const top = TOP * fu * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
-    // the picture finishes growing first (open ends at p = 0.12), then the guides + text rise
-    const rise = ease(range(p, 0.13, 0.31));
+    // the picture finishes growing first (before the pin), then the guides + text rise
+    const rise = ease(range(p, 0.02, 0.2));
     if (over.current) {
       over.current.style.transform = `translateY(${(1 - rise) * vh}px)`;
       over.current.style.opacity = String(rise);
@@ -60,10 +60,12 @@ export function Canvas() {
           <img src="/img/valley.jpg" alt="Hand-drawn green valley at sunset" className="size-full object-cover" />
         </div>
 
-        <div ref={over} className="absolute inset-x-0 top-0 h-full opacity-0 will-change-transform">
+        {/* the frame + text are a 1080-tall design block held on the middle of the screen, whatever its height */}
+        <div ref={over} className="absolute inset-x-0 opacity-0 will-change-transform" style={{ top: `calc(50% - ${f(540)})`, height: f(1080) }}>
           <div className="absolute" style={{ left: u(490), top: f(206), width: u(964), height: f(668), background: "rgba(246,232,255,0.3)" }} />
-          <span className="absolute inset-y-0 bg-cream" style={{ left: u(490), width: u(2) }} />
-          <span className="absolute inset-y-0 bg-cream" style={{ left: u(1454), width: u(1) }} />
+          {/* the two upright guides run the full screen height */}
+          <span className="absolute bg-cream" style={{ left: u(490), width: u(2), top: "-50vh", bottom: "-50vh" }} />
+          <span className="absolute bg-cream" style={{ left: u(1454), width: u(1), top: "-50vh", bottom: "-50vh" }} />
           {dashed(206)}
           {dashed(874)}
           {point(486, 202)}

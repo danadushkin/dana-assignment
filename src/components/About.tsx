@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { abs, u, f, crux, body, bodyW } from "@/lib/u";
+import { useRef, type CSSProperties, type ReactNode } from "react";
+import { abs, u, f, crux, body, bodyW, RUN } from "@/lib/u";
+import { useScrollFx } from "@/lib/useScrollFx";
 import { SmallButton, Tags } from "./Bits";
 
 let top = 10;
@@ -132,21 +133,15 @@ const FEATURES: [string, string, string][] = [
 export function About({ ellipse }: { ellipse: string }) {
   // the six project kinds come in one after another (icon + text together) when the row scrolls in
   const grid = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = grid.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          el.classList.add("on");
-          io.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  // the six project kinds come in one after another as the grid scrolls up into view, and go
+  // again (in reverse) when you scroll back (Dana: driven by the scroll, not a timed animation)
+  useScrollFx(grid, (r, vh) => {
+    const items = grid.current?.querySelectorAll(".feat-item");
+    if (!items) return;
+    // 0 as the grid's top enters the screen, 1 after scrolling a further 60% of a screen
+    const q = (vh - r.top) / (vh * 0.6);
+    items.forEach((it, i) => it.classList.toggle("on", q > 0.12 + i * 0.14));
+  });
   // window-relative coordinates: the frame sits at (0, 3515) in Figma
   const at = (x: number, y: number): CSSProperties => ({
     position: "absolute",
@@ -171,47 +166,47 @@ export function About({ ellipse }: { ellipse: string }) {
           borderBottom: `${f(1.27)} solid #e8c6ff`,
         }}
       >
-        <Drag style={at(232, 3799)}>
+        <Drag style={at(228, 3808)}>
           <Img f="b-arrow-left.svg" w={81} h={172} />
         </Drag>
-        <Drag style={at(810, 3630)}>
+        <Drag style={at(806, 3639)}>
           <Img f="b-arrow-right.svg" w={118} h={122} />
         </Drag>
-        <Drag style={at(288, 3608)}>
+        <Drag style={at(284, 3617)}>
           <Img f="b-code1.webp" w={159} h={77} />
         </Drag>
-        <Drag style={at(940, 4020)}>
+        <Drag style={at(936, 4029)}>
           <Img f="b-code2.webp" w={119} h={88} />
         </Drag>
-        <Drag style={at(505, 3659)}>
+        <Drag style={at(501, 3668)}>
           <Img f="b-img1.webp" w={121} h={121} />
           {caption("<module 01/>", "#14379C", 121)}
         </Drag>
-        <Drag style={at(747, 3707)}>
+        <Drag style={at(743, 3716)}>
           <Img f="b-img2.webp" w={121} h={121} />
           {caption("<module 02/>", "#8F48D1", 121)}
         </Drag>
-        <Drag style={at(771, 4022)}>
+        <Drag style={at(767, 4031)}>
           <Img f="b-img3.webp" w={121} h={169} />
           {caption("<module 03/>", "#116B69", 121)}
         </Drag>
-        <Drag style={at(529, 4094)}>
+        <Drag style={at(525, 4103)}>
           <Img f="b-img4.webp" w={121} h={121} />
           {caption("<module 04/>", "#466ACB", 121)}
         </Drag>
-        <Drag style={at(682, 3581)}>
+        <Drag style={at(678, 3590)}>
           <Img f="b-folder1.webp" w={102} h={97} />
         </Drag>
-        <Drag style={at(338, 3959)}>
+        <Drag style={at(334, 3968)}>
           <Img f="b-folder2.webp" w={99} h={95} />
         </Drag>
-        <Drag style={at(827, 3752)}>
+        <Drag style={at(823, 3761)}>
           <Img f="b-magnifier.webp" w={74} h={89} />
         </Drag>
-        <Drag style={at(387, 4022)}>
+        <Drag style={at(383, 4031)}>
           <Img f="b-hand.webp" w={43} h={53} />
         </Drag>
-        <Drag style={at(430, 3845)} label="Connected Pieces">
+        <Drag style={at(426, 3854)} label="Connected Pieces">
           <div
             className="relative text-center font-medium whitespace-nowrap"
             style={{
@@ -253,10 +248,10 @@ export function About({ ellipse }: { ellipse: string }) {
       <h2
         className="font-medium"
         style={{
-          ...abs(1336, 190),
-          fontSize: f(92),
-          lineHeight: f(87),
-          letterSpacing: f(-2.76),
+          ...abs(1336, 197),
+          fontSize: f(72),
+          lineHeight: f(70),
+          letterSpacing: f(-2.16),
         }}
       >
         What It’s
@@ -264,8 +259,8 @@ export function About({ ellipse }: { ellipse: string }) {
         About
       </h2>
       {/* copy + button in one column, so the button always clears the text (body text has a 16px floor) */}
-      <div style={{ ...abs(1336, 398), width: bodyW(433) }}>
-        <p style={{ fontSize: body(16), lineHeight: 1.3125 }}>
+      <div style={{ ...abs(1336, 368), width: bodyW(433) }}>
+        <p style={RUN}>
           Futureproof is Cyera’s annual hackathon — a chance to step outside the
           day-to-day, explore new ideas, experiment, and build. Think AI
           experiments, new product concepts, smarter internal tools, better
@@ -281,7 +276,7 @@ export function About({ ellipse }: { ellipse: string }) {
         className="feat absolute inset-x-0 grid grid-cols-3"
         style={{ top: f(845), borderTop: `${f(1.27)} solid #e8c6ff` }}
       >
-        {FEATURES.map(([icon, title, desc], i) => (
+        {FEATURES.map(([icon, title, desc]) => (
           <div
             key={title}
             className="flex items-start"
@@ -293,10 +288,7 @@ export function About({ ellipse }: { ellipse: string }) {
               borderBottom: `${f(1.27)} solid #e8c6ff`,
             }}
           >
-            <div
-              className="feat-item flex items-start"
-              style={{ gap: f(28), transitionDelay: `${i * 0.18}s` }}
-            >
+            <div className="feat-item flex items-start" style={{ gap: f(28) }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`/img/${icon}`}
@@ -314,13 +306,7 @@ export function About({ ellipse }: { ellipse: string }) {
                 >
                   {title}
                 </div>
-                <div
-                  style={{
-                    fontSize: body(16),
-                    lineHeight: 1.5,
-                    marginTop: f(7),
-                  }}
-                >
+                <div style={{ ...RUN, marginTop: f(7) }}>
                   {desc}
                 </div>
               </div>

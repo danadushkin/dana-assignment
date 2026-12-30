@@ -1,11 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { abs, absR, u, f, crux, body } from "@/lib/u";
+import { abs, absR, u, f, crux, body, fTrim } from "@/lib/u";
 import { Badge } from "./Bits";
 import { GlitchText } from "./GlitchText";
 
 // The hero starts empty: these objects only appear behind the cursor as it moves (over the text).
 const TRAIL = ["h-cloud.webp", "h-cube.webp", "h-puzzle.webp", "h-key-ctrl.webp", "h-key-lime.webp", "h-folder.webp", "h-curve.webp", "h-magnifier.webp", "h-asterisk.webp", "h-pencil.webp", "h-stars.webp"];
+
+// Crux sits high in its line box: push the menu words down so the space above and below them in the
+// sticky box is the same (Dana). Measured: 0.6px at 20px type, 1.75px at 22px (a pixel font, so not linear).
+const NAV_NUDGE = `calc(0.5625 * max(20px, ${"calc(22 * var(--f))"}) - 10.625px)`;
 
 const NAV: [string, string][] = [
   ["Home", "#top"],
@@ -39,12 +43,52 @@ export function Hero({ logo }: { logo: string }) {
   const n = useRef(0);
   const ctaRef = useRef<HTMLAnchorElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  const badgeRef = useRef<HTMLDivElement>(null);
 
+  const squareRef = useRef<HTMLSpanElement>(null);
+
+  // the menu's cream backing once the page scrolls, and its purple square: it slides to the item
+  // of the section on screen (click About and it moves next to ABOUT)
   useEffect(() => {
-    const on = () => navRef.current?.classList.toggle("scrolled", window.scrollY > 40);
+    const nav = navRef.current;
+    if (!nav) return;
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("a[data-nav]"));
+    const targets = links.map((a) => document.querySelector<HTMLElement>(a.getAttribute("href")!));
+    let current = -1;
+    const place = (i: number) => {
+      const sq = squareRef.current;
+      if (!sq || i === current) return;
+      current = i;
+      const a = links[i];
+      // just left of the item's word, on its middle
+      const fu = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1;
+      sq.style.transform = `translate(${a.offsetLeft - sq.offsetWidth - 8 * fu}px, -50%)`;
+      links.forEach((l, k) => l.classList.toggle("is-active", k === i));
+    };
+    const on = () => {
+      nav.classList.toggle("scrolled", window.scrollY > 40);
+      // the last section whose top has passed the upper third of the screen
+      const line = window.innerHeight * 0.35;
+      let idx = 0;
+      targets.forEach((t, i) => {
+        if (t && t.getBoundingClientRect().top <= line) idx = i;
+      });
+      // at the very bottom the footer (Register now) wins even if it is short
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) idx = targets.length - 1;
+      place(idx);
+    };
+    const reflow = () => {
+      current = -1;
+      on();
+    };
     on();
+    document.fonts?.ready.then(reflow);
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    window.addEventListener("resize", reflow);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", reflow);
+    };
   }, []);
 
   const onMove = (e: React.MouseEvent) => {
@@ -64,10 +108,13 @@ export function Hero({ logo }: { logo: string }) {
       last.current = null;
       return;
     }
-    // and none round the Register Now button, so it stays clear to click
-    const cta = ctaRef.current?.getBoundingClientRect();
+    // and none round the Register Now button or the spinning badge, so they stay clear to click
     const pad = 70 * fu;
-    if (cta && e.clientX > cta.left - pad && e.clientX < cta.right + pad && e.clientY > cta.top - pad && e.clientY < cta.bottom + pad) {
+    const near = (el: Element | null | undefined) => {
+      const b = el?.getBoundingClientRect();
+      return !!b && e.clientX > b.left - pad && e.clientX < b.right + pad && e.clientY > b.top - pad && e.clientY < b.bottom + pad;
+    };
+    if (near(ctaRef.current) || near(badgeRef.current)) {
       last.current = null;
       return;
     }
@@ -78,14 +125,14 @@ export function Hero({ logo }: { logo: string }) {
     img.src = `/img/${TRAIL[n.current++ % TRAIL.length]}`;
     img.alt = "";
     img.draggable = false;
-    const size = r.width * (0.065 + Math.random() * 0.035);
+    const size = r.width * (0.065 + Math.random() * 0.035) * 0.85; // Dana: 15% smaller
     img.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${size}px;height:auto;pointer-events:none;--r:${(Math.random() * 40 - 20).toFixed(1)}deg;animation:trail 1.1s cubic-bezier(.22,1,.36,1) forwards`;
     box.appendChild(img);
     setTimeout(() => img.remove(), 1150);
   };
 
   return (
-    <header id="top" className="grid-bg relative overflow-hidden" style={{ height: f(1066) }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
+    <header id="top" className="grid-bg relative overflow-hidden" style={{ height: fTrim(1066, "--hs") }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
 
       <div ref={trailRef} className="pointer-events-none absolute inset-0 z-30" />
 
@@ -103,12 +150,18 @@ export function Hero({ logo }: { logo: string }) {
       <nav
         ref={navRef}
         className="site-nav f-crux fixed z-50 flex items-center uppercase"
-        style={{ right: `calc(${u(48)} - ${f(16)})`, top: `calc(${f(30)} - ${f(10)})`, padding: `${f(10)} ${f(16)}`, borderRadius: f(10), fontSize: crux(22), lineHeight: f(18), gap: u(56) /* 22 in the design, never under 20 */ }}
+        style={{ right: `calc(${u(48)} - ${f(16)})`, top: `calc(${f(30)} - ${f(10)})`, padding: `calc(${f(8)} + ${NAV_NUDGE}) ${f(16)} calc(${f(8)} - ${NAV_NUDGE}) ${f(31)}`, borderRadius: f(10), fontSize: crux(22), lineHeight: 1, gap: u(56) /* 22 in the design, never under 20 */ }}
       >
-        {NAV.map(([label, href], i) => (
-          <a key={label} href={href} className="relative flex items-center" style={{ gap: f(8) }}>
-            {/* nudged up so it sits on the middle of the capitals, not of the line box (measured) */}
-            {i === 0 && <span className="bg-lilac" style={{ width: f(7), height: f(7), transform: "translateY(-0.057em)" }} />}
+        {/* the purple square: one for the whole menu, slid next to the current section's item.
+            the words are nudged inside the box (NAV_NUDGE) so its middle is the middle of the capitals */}
+        <span
+          ref={squareRef}
+          aria-hidden
+          className="nav-square absolute left-0 bg-lilac"
+          style={{ width: f(7), height: f(7), top: "50%", transform: "translate(0, -50%)" }}
+        />
+        {NAV.map(([label, href]) => (
+          <a key={label} data-nav href={href} className="relative flex items-center">
             <GlitchText text={label.toUpperCase()} />
           </a>
         ))}
@@ -125,7 +178,7 @@ export function Hero({ logo }: { logo: string }) {
           <span className="relative inline-block">
             Next
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/h-ellipse.svg" alt="" className="pointer-events-none absolute max-w-none" style={{ left: `calc(50% + ${f(43)})`, top: "50%", width: f(436), height: f(180), transform: "translate(-50%,-50%)" }} />
+            <img src="/img/h-ellipse.svg" alt="" className="pointer-events-none absolute max-w-none" style={{ left: `calc(50% + ${f(43)})`, top: "50%", width: f(444), height: f(188), transform: "translate(-50%,-50%)" /* svg padded by 8 so the stroke is not cut */ }} />
           </span>
         </h1>
       </div>
@@ -154,13 +207,13 @@ export function Hero({ logo }: { logo: string }) {
 
       {/* bottom row: lines rise one after another */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/img/cyera.svg" alt="Cyera" className="fade-up z-20" style={{ ...abs(25, 1002, 119, 28), animationDelay: "0.2s" }} />
+      <img src="/img/cyera.svg" alt="Cyera" className="fade-up z-20" style={{ ...abs(25, 1002, 119, 28), top: fTrim(1002, "--hs"), animationDelay: "0.2s" }} />
       {[
         ["What", "Futureproof Hackathon", 267],
         ["When", "December 21–22, 2026", 601],
         ["Where", "Cyera NYC Office", 987],
       ].map(([k, v, x], i) => (
-        <div key={k} className="absolute z-20" style={{ left: u(x as number), top: f(972) }}>
+        <div key={k} className="absolute z-20" style={{ left: u(x as number), top: fTrim(972, "--hs") }}>
           <div className="overflow-hidden">
             <span className="rise f-crux uppercase text-lilac" style={{ fontSize: crux(22), lineHeight: f(16), animationDelay: `${0.35 + i * 0.18}s` }}>
               {k}
@@ -174,7 +227,9 @@ export function Hero({ logo }: { logo: string }) {
         </div>
       ))}
 
-      <Badge style={{ ...absR(1618, 771, 260), zIndex: 20 }} />
+      <div ref={badgeRef} className="absolute" style={{ ...absR(1618, 771, 260), top: fTrim(771, "--hs"), zIndex: 20 }}>
+        <Badge />
+      </div>
     </header>
   );
 }

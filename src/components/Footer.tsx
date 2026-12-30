@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { abs, absR, u, f, crux, body } from "@/lib/u";
+import { abs, absR, u, f, crux, body, fTrim } from "@/lib/u";
 import { Badge, Selected } from "./Bits";
 
 const CODE =
   'import { idea } from "./anywhere" const team = await find(people) const hours = 48 while (hours > 0) { explore(idea) prototype({ fast: true }) test(idea) if (broken) changeDirection() } // the roadmap can wait roadmap.pause({ days: 2 }) export const next = build(idea) pitch(next).to(judges) type Future = { problem?: string possibility?: string alwaysWantedToTry: true } ';
 const NOISE = "!<>-_\\/[]{}=+*^?#%&$@01";
 const esc = (c: string) => (c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === "&" ? "&amp;" : c);
-const RADIUS = 195; // design px: a 390px circle round the cursor
+const RADIUS = 175.5; // design px: a 351px circle round the cursor (Dana: 10% smaller than 390)
 
 // The code behind the closing words only glitches where the mouse is.
 function Code() {
@@ -114,34 +114,35 @@ function Code() {
       ref={box}
       aria-hidden
       className="f-code absolute overflow-hidden whitespace-pre select-none"
-      style={{ position: "absolute", left: u(40), top: f(49), width: u(1840), height: f(892), fontSize: `max(12px, ${f(20)})`, lineHeight: 1.5, color: "rgba(120,119,113,.19)" }}
+      style={{ position: "absolute", left: u(40), top: f(11), width: u(1840), height: fTrim(892, "--ft"), fontSize: `max(12px, ${f(20)})`, lineHeight: 1.5, color: "rgba(120,119,113,.19)" }}
     />
   );
 }
 
 export function Footer({ logo }: { logo: string }) {
-  const big = { fontSize: f(266.5), lineHeight: f(253), letterSpacing: f(-8) };
+  const big = { fontSize: f(226.26), lineHeight: f(214.9), letterSpacing: f(-6.79) }; // Dana made it smaller (was 266.5)
   return (
-    <footer id="register" className="relative overflow-hidden bg-cream" style={{ height: f(1080) }}>
+    <footer id="register" className="relative overflow-hidden bg-cream" style={{ height: fTrim(1080, "--ft") }}>
+      {/* the whole fold fits the screen: the bottom part (badge, rule, logo, details) moves up by --ft */}
       <Code />
-      <div className="pointer-events-none absolute font-medium whitespace-nowrap" style={{ ...abs(22, 81), ...big }}>Ready to</div>
-      <div className="pointer-events-none absolute font-medium whitespace-nowrap" style={{ ...abs(22, 330), ...big }}>Build What’s</div>
-      <div className="f-season pointer-events-none absolute whitespace-nowrap text-violet" style={{ ...abs(325, 561), ...big }}>
-        <Selected pad={[-4, 22, 6, 22]} handle={24} stroke={4}>
+      <div className="pointer-events-none absolute font-medium whitespace-nowrap" style={{ ...abs(22, 52), ...big }}>Ready to</div>
+      <div className="pointer-events-none absolute font-medium whitespace-nowrap" style={{ ...abs(22, 263), ...big }}>Build What’s</div>
+      <div className="f-season pointer-events-none absolute whitespace-nowrap text-violet" style={{ ...abs(279, 459), ...big }}>
+        <Selected pad={[-3.4, 18.7, 5.1, 18.7]} handle={20} stroke={3.4}>
           {/* a little air between the x and the t so they don’t touch */}
           Nex<span style={{ marginLeft: f(10) }}>t</span>?
         </Selected>
       </div>
-      <Badge style={{ ...absR(1622, 644, 260), zIndex: 2 }} />
+      <Badge style={{ ...absR(1622, 644, 260), top: fTrim(644, "--ft"), zIndex: 2 }} />
 
-      <span className="absolute bg-violet" style={{ position: "absolute", left: u(42), top: f(945), width: u(1836), height: f(1) }} />
-      <a href="#top" aria-label="Back to top" style={abs(42, 960, 138, 101)} dangerouslySetInnerHTML={{ __html: logo }} />
+      <span className="absolute bg-violet" style={{ position: "absolute", left: u(42), top: fTrim(945, "--ft"), width: u(1836), height: f(1) }} />
+      <a href="#top" aria-label="Back to top" style={{ ...abs(42, 960, 138, 101), top: fTrim(960, "--ft") }} dangerouslySetInnerHTML={{ __html: logo }} />
       {[
         ["What", "Futureproof 2026", 960],
         ["When", "December 21–22, 2026", 1314],
         ["Where", "Cyera NYC Office", 1720],
       ].map(([k, v, x]) => (
-        <div key={k as string} className="absolute" style={{ ...(k === "Where" ? { right: u(42) } : { left: u(x as number) }), top: f(984) }}>
+        <div key={k as string} className="absolute" style={{ ...(k === "Where" ? { right: u(42) } : { left: u(x as number) }), top: fTrim(984, "--ft") }}>
           <div className="f-crux uppercase text-lilac" style={{ fontSize: crux(22), lineHeight: f(16) }}>{k}</div>
           <div className="font-medium whitespace-nowrap text-black" style={{ fontSize: body(20), lineHeight: 1.45, marginTop: f(12) }}>{v}</div>
         </div>

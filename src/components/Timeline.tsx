@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { abs, u, range, f, crux, body, bodyW } from "@/lib/u";
+import { abs, u, range, f, crux, bodyW, RUN } from "@/lib/u";
 import type { CSSProperties } from "react";
 
 // The timeline frame is one picture: it scales as a whole with the layout (only its type keeps design size).
@@ -73,22 +73,23 @@ export function Timeline() {
         .tl-day1.dim{color:#a6a6a6}
       `}</style>
       <div className="sticky overflow-hidden" style={{ top: `max(0px, calc((100vh - ${f(923)}) / 2))`, height: f(923) }}>
-        <Tags a="Schedule" b="</SET_TIMEOUT>" style={abs(43, 71)} />
-        <h2 className="font-medium" style={{ ...abs(42, 114), fontSize: f(92), lineHeight: f(87), letterSpacing: f(-2.76) }}>
+        {/* headings are 72/70 everywhere, with the tags 12px above them */}
+        <Tags a="Schedule" b="</SET_TIMEOUT>" style={abs(43, 79)} />
+        <h2 className="font-medium" style={{ ...abs(42, 114), fontSize: f(72), lineHeight: f(70), letterSpacing: f(-2.16) }}>
           48 Hours.
           <br />
           Your Rules.
         </h2>
 
-        <div ref={d1} className="tl-day tl-day1" style={abs(42, 340, 380)}>
+        <div ref={d1} className="tl-day tl-day1" style={abs(42, 303, 380)}>
           <DayTitle n="01" title="Imagine & Build" />
-          <p style={{ fontSize: body(16), lineHeight: 1.3125, marginTop: f(14), width: bodyW(370) }}>
+          <p style={{ ...RUN, marginTop: f(14), width: bodyW(335) }}>
             Form your team, choose your challenge, and start making. Prototype fast. Test ideas. Break things. Change direction.
           </p>
         </div>
-        <div ref={d2} className="tl-day tl-day2" style={abs(42, 522, 380)}>
+        <div ref={d2} className="tl-day tl-day2" style={abs(42, 462, 380)}>
           <DayTitle n="02" title="Build & Pitch" />
-          <p style={{ fontSize: body(16), lineHeight: 1.3125, marginTop: f(14), width: bodyW(370) }}>
+          <p style={{ ...RUN, marginTop: f(14), width: bodyW(341) }}>
             Turn your idea into something people can see, try, or understand. Then pitch it to the judges. No six-month plan required. Just show us what
             the future could look like.
           </p>
@@ -139,8 +140,8 @@ export function Timeline() {
 function DayTitle({ n, title }: { n: string; title: string }) {
   return (
     <div className="flex items-baseline" style={{ gap: f(8) }}>
-      <span className="f-season" style={{ fontSize: f(20) }}>{`{ Day ${n} }`}</span>
-      <span className="font-medium" style={{ fontSize: f(30), lineHeight: f(30), letterSpacing: f(-0.6) }}>{title}</span>
+      <span className="f-season" style={{ fontSize: f(20), letterSpacing: f(-0.4) }}>{`{ Day ${n} }`}</span>
+      <span className="font-medium" style={{ fontSize: f(28), lineHeight: f(28), letterSpacing: f(-0.56) }}>{title}</span>
     </div>
   );
 }

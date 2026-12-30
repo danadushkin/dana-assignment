@@ -18,7 +18,10 @@ export const metadata: Metadata = {
 
 // The page is drawn on the 1920px design grid: --u is one design pixel in screen pixels.
 // Set before paint so nothing jumps; 100vw/1920 is the fallback in globals.css.
-const setUnit = `(function(){function s(){var w=document.documentElement.clientWidth/1920,d=document.documentElement.style;d.setProperty('--u',w+'px');d.setProperty('--f',w+'px')}s();addEventListener('resize',s)})()`;
+// --hs / --ft: how many design px the hero / footer give up so each fits the screen height
+// (Dana: on a 1920x1080 screen the hero's bottom row and badge must not be cut). The hero gives
+// up whole 24px grid cells so its bottom row still sits on the grid lines.
+const setUnit = `(function(){function s(){var e=document.documentElement,w=e.clientWidth/1920,d=e.style,h=innerHeight/w;d.setProperty('--u',w+'px');d.setProperty('--f',w+'px');d.setProperty('--hs',24*Math.min(8,Math.max(0,Math.ceil((1066-h)/24))));d.setProperty('--ft',Math.min(180,Math.max(0,Math.ceil(1080-h))))}s();addEventListener('resize',s)})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

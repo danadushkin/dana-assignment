@@ -79,10 +79,10 @@ export function Prizes({ loop, circle, arc }: { loop: string; circle: string; ar
   const at = (y: number) => y; // fold-relative already
   return (
     <section id="prizes" ref={sec} className="grid-bg relative overflow-hidden" style={{ height: f(1148) }}>
-      <Tags a="Prizes" b="</Output:Rewards>" style={{ position: "absolute", left: "50%", top: f(92), transform: "translateX(-50%)" }} />
-      <h2 className="absolute inset-x-0 text-center" style={{ top: f(126), fontSize: f(92), lineHeight: f(83), color: "#0e0e0e" }}>
-        <span className="f-season block" style={{ letterSpacing: f(-1.84) }}>Check Out</span>
-        <span className="block font-medium" style={{ letterSpacing: f(-1.84) }}>Our Special Prizes</span>
+      <Tags a="Prizes" b="</Output:Rewards>" style={{ position: "absolute", left: "50%", top: f(91), transform: "translateX(-50%)" }} />
+      <h2 className="absolute inset-x-0 text-center" style={{ top: f(126), fontSize: f(72), lineHeight: f(70), color: "#0e0e0e" }}>
+        <span className="f-season block" style={{ letterSpacing: f(-1.44) }}>Check Out</span>
+        <span className="block font-medium" style={{ letterSpacing: f(-1.44) }}>Our Special Prizes</span>
       </h2>
 
       <Line svg={loop} refFn={(el) => { lines.current[1] = el; }} style={absC(403, at(371), 178, 95)} />

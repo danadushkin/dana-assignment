@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { abs, u, f, crux, body, bodyW } from "@/lib/u";
+import { abs, u, f, crux, bodyW, RUN } from "@/lib/u";
 import { SmallButton, Tags } from "./Bits";
 
 const GROUPS: [string, [string, string][]][] = [
@@ -23,8 +23,8 @@ export function Faq() {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <section id="faq" className="relative" style={{ minHeight: f(870), paddingBottom: f(96) }}>
-      <Tags a="FAQ" b="get_answers()" style={abs(42, 102)} />
-      <h2 style={{ ...abs(42, 151), fontSize: f(92), lineHeight: f(92), letterSpacing: f(-2.76) }}>
+      <Tags a="FAQ" b="get_answers()" style={abs(42, 116)} />
+      <h2 style={{ ...abs(42, 151), fontSize: f(72), lineHeight: f(70), letterSpacing: f(-2.16) }}>
         <span className="f-season block">Everything</span>
         <span className="block font-medium">
           You Need
@@ -32,7 +32,7 @@ export function Faq() {
           to Know
         </span>
       </h2>
-      <SmallButton style={abs(42, 464)} />
+      <SmallButton style={abs(42, 397)} />
 
       <div style={{ marginLeft: u(959), width: u(919), paddingTop: f(94) }}>
         {GROUPS.map(([group, rows], gi) => (
@@ -66,7 +66,7 @@ export function Faq() {
                     </button>
                     <div className="grid transition-[grid-template-rows] duration-500 ease-out" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                       <div className="overflow-hidden">
-                        <p style={{ width: bodyW(639), fontSize: body(16), lineHeight: 1.375, padding: `${f(19)} 0 ${f(15)}` }}>{a}</p>
+                        <p style={{ width: bodyW(639), ...RUN, padding: `${f(19)} 0 ${f(15)}` }}>{a}</p>
                       </div>
                     </div>
                   </div>

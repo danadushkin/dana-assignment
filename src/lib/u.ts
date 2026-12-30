@@ -6,6 +6,10 @@ import type { CSSProperties } from "react";
 //   crux() — Coder's Crux, at least 20px everywhere, the menu included (Dana);  body() — Haffer running text, at least 16px.
 export const u = (n: number) => `calc(${n} * var(--u))`;
 export const f = (n: number) => `calc(${n} * var(--f))`;
+// a design y measured up from a fold's bottom edge that moves up when the fold is trimmed to the screen
+export const fTrim = (n: number, v: "--hs" | "--ft") => `calc((${n} - var(${v}, 0)) * var(--f))`;
+// running text: always 16px on 24px (Dana), whatever the screen
+export const RUN = { fontSize: "16px", lineHeight: "24px" } as const;
 export const crux = (n: number) => `max(20px, ${f(n)})`;
 export const body = (n: number) => `max(16px, ${f(n)})`;
 

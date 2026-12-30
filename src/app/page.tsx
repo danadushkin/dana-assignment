@@ -16,7 +16,8 @@ const svg = (f: string) =>
     .readFileSync(path.join(process.cwd(), "public/img", f), "utf8")
     .replace(
       /<svg ([^>]*?)width="[^"]*" height="[^"]*"/,
-      '<svg $1width="100%" height="100%"',
+      // overflow visible: hand-drawn strokes that touch the viewBox edge are not cut (Dana)
+      '<svg overflow="visible" $1width="100%" height="100%"',
     );
 
 export default function Page() {
