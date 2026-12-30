@@ -128,7 +128,7 @@ export function Timeline() {
           {CURSORS.map(([file, label, x, y, bg, fg], i) => (
             <div key={label} ref={(el) => { cursors.current[i] = el; }} className="tl-block absolute" style={box(x, y)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/img/${file}`} alt="" style={{ width: u(16), height: u(23) }} />
+              <img src={`/img/${file}`} alt="" style={{ width: u(17.45), height: u(24.5), marginLeft: u(-0.73), marginTop: u(-0.75), maxWidth: "none" }} /* svg padded so the outline is not cut (Dana) */ />
               <span
                 className="absolute flex items-center font-medium whitespace-nowrap"
                 style={{ left: u(15), top: u(21), height: u(29), padding: `0 ${u(10)}`, borderRadius: u(7.6), background: bg, color: fg, fontSize: f(13.4) }}
