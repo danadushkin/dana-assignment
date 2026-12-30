@@ -86,7 +86,7 @@ export function Timeline() {
 
         {/* Day 02 starts at its design spot (496), or --dg under Day 01 if that is lower (41px, the design gap, below 1600 wide; 28px up to 1920; above 1920 always the design gap 41, scaled, so the space stays even): on 14"
             screens the 16px text runs longer and the two days crowded together (Dana; 16" and up unchanged) */}
-        <div className="tl-days absolute flex flex-col" style={abs(42, 337, 380)}>
+        <div className="tl-days absolute flex flex-col" style={abs(42, 331, 380) /* 6px closer to the heading (Dana 30/12) */}>
           <div ref={d1} className="tl-day tl-day1" style={{ minHeight: `calc(${f(159)} - var(--dg))` }}>
             <DayTitle n="01" title="Imagine & Build" />
             <p style={{ ...RUN, marginTop: f(14), width: bodyW(335) }}>

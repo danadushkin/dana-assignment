@@ -259,7 +259,7 @@ export function About({ ellipse }: { ellipse: string }) {
         About
       </h2>
       {/* copy + button in one column, so the button always clears the text (body text has a 16px floor) */}
-      <div style={{ ...abs(1336, 368), width: bodyW(433) }}>
+      <div style={{ ...abs(1336, 355), width: bodyW(433) }} /* 35px of air (ink to ink) under the heading and above the button (Dana 30/12) */>
         <p style={RUN}>
           Futureproof is Cyera’s annual hackathon — a chance to step outside the
           day-to-day, explore new ideas, experiment, and build. Think AI
@@ -267,7 +267,7 @@ export function About({ ellipse }: { ellipse: string }) {
           workflows — or something completely unexpected. Bring a problem, a
           possibility, or something you’ve always wanted to try.
         </p>
-        <SmallButton style={{ marginTop: f(35), marginLeft: f(1) }} />
+        <SmallButton style={{ marginTop: f(30), marginLeft: f(1) }} />
       </div>
 
       {/* six kinds of projects */}

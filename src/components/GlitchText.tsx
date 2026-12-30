@@ -34,7 +34,7 @@ export function GlitchText({ text }: { text: string }) {
     <span className="relative inline-block whitespace-nowrap" onMouseEnter={run}>
       <span className="sr-only">{text}</span>
       <span className="invisible" aria-hidden>{text}</span>
-      <span ref={ref} className="absolute top-0 left-0" aria-hidden>
+      <span ref={ref} className="pointer-events-none absolute top-0 left-0" aria-hidden /* its letters are rebuilt every frame: under the mouse they would swallow the click (Dana) */>
         {text}
       </span>
     </span>
