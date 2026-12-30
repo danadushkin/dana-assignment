@@ -11,6 +11,9 @@ const TRAIL = ["h-cloud.webp", "h-cube.webp", "h-puzzle.webp", "h-key-ctrl.webp"
 // sticky box is the same (Dana). Measured: 0.6px at 20px type, 1.75px at 22px (a pixel font, so not linear).
 const NAV_NUDGE = `calc(0.5625 * max(20px, ${"calc(22 * var(--f))"}) - 10.625px)`;
 
+// the grid's row height (see --gc in layout): whole rows fill the hero, so there is always a line one row above its bottom
+const GC = "var(--gc, calc(24 * var(--u)))";
+
 const NAV: [string, string][] = [
   ["Home", "#top"],
   ["About", "#about"],
@@ -132,7 +135,7 @@ export function Hero({ logo }: { logo: string }) {
   };
 
   return (
-    <header id="top" className="grid-bg relative overflow-hidden" style={{ height: `max(${f(860)}, 100vh)` }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
+    <header id="top" className="grid-bg relative overflow-hidden" style={{ height: `max(${f(860)}, 100vh)`, backgroundSize: `calc(24 * var(--u)) ${GC}` }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
 
       <div ref={trailRef} className="pointer-events-none absolute inset-0 z-30" />
 
@@ -220,21 +223,22 @@ export function Hero({ logo }: { logo: string }) {
         </a>
       </div>
 
-      {/* bottom row: lines rise one after another */}
+      {/* bottom row: lines rise one after another. Anchored to the hero's bottom on the grid (Dana 30/12, her screenshot):
+          the logo and the values end 3px above the line one row up, the labels 2px above the line two rows higher */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/img/cyera.svg" alt="Cyera" className="fade-up z-20" style={{ ...abs(25, 1002, 119, 28), top: fTrim(1002, "--hs"), animationDelay: "0.2s" }} />
+      <img src="/img/cyera.svg" alt="Cyera" className="fade-up z-20" style={{ ...abs(25, 1002, 119, 28), top: `calc(100% - ${GC} - ${f(30)})`, animationDelay: "0.2s" }} />
       {[
         ["What", "Futureproof Hackathon", 267],
         ["When", "December 21–22, 2026", 601],
         ["Where", "Cyera NYC Office", 987],
       ].map(([k, v, x], i) => (
-        <div key={k} className="absolute z-20" style={{ left: u(x as number), top: fTrim(972, "--hs") }}>
+        <div key={k} className="absolute z-20" style={{ left: u(x as number), top: `calc(100% - 3 * ${GC} - ${f(12)})` }}>
           <div className="overflow-hidden">
             <span className="rise f-crux crux-bold uppercase text-lilac" style={{ fontSize: crux(22), lineHeight: f(16), animationDelay: `${0.35 + i * 0.18}s` }}>
               {k}
             </span>
           </div>
-          <div className="overflow-hidden" style={{ marginTop: f(12) }}>
+          <div className="overflow-hidden" style={{ marginTop: `calc(2 * ${GC} - ${f(30)})` }}>
             <span className="rise font-medium whitespace-nowrap text-black" style={{ fontSize: body(20), lineHeight: 1.45, animationDelay: `${0.45 + i * 0.18}s` }}>
               {v}
             </span>
