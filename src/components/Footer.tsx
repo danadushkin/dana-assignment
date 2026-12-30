@@ -114,7 +114,7 @@ function Code() {
       ref={box}
       aria-hidden
       className="f-code absolute overflow-hidden whitespace-pre select-none"
-      style={{ position: "absolute", left: u(40), top: f(11), width: u(1840), height: fTrim(892, "--ft"), fontSize: `max(12px, ${f(20)})`, lineHeight: 1.5, color: "rgba(120,119,113,.19)" }}
+      style={{ position: "absolute", left: u(40), top: f(36) /* 25px lower, a little more white space at the start (Dana 30/12) */, width: u(1840), height: fTrim(867, "--ft"), fontSize: `max(12px, ${f(20)})`, lineHeight: 1.5, color: "rgba(120,119,113,.19)" }}
     />
   );
 }
