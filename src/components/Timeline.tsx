@@ -73,6 +73,7 @@ export function Timeline() {
         .tl-day1.dim{color:#a6a6a6}
         .tl-days{--dg:28px}
         @media (max-width:1600px){.tl-days{--dg:41px}}
+        @media (min-width:1921px){.tl-days{--dg:calc(41 * var(--f))}.tl-days .tl-day1{min-height:0!important}}
       `}</style>
       <div className="sticky overflow-hidden" style={{ top: `max(0px, calc((100vh - ${f(946)}) / 2))`, height: f(946) }}>
         {/* headings are 72/70 everywhere, with the tags 12px above them */}
@@ -83,7 +84,7 @@ export function Timeline() {
           Your Rules.
         </h2>
 
-        {/* Day 02 starts at its design spot (496), or --dg under Day 01 if that is lower (41px, the design gap, below 1600 wide; 28px above): on 14"
+        {/* Day 02 starts at its design spot (496), or --dg under Day 01 if that is lower (41px, the design gap, below 1600 wide; 28px up to 1920; above 1920 always the design gap 41, scaled, so the space stays even): on 14"
             screens the 16px text runs longer and the two days crowded together (Dana; 16" and up unchanged) */}
         <div className="tl-days absolute flex flex-col" style={abs(42, 337, 380)}>
           <div ref={d1} className="tl-day tl-day1" style={{ minHeight: `calc(${f(159)} - var(--dg))` }}>

@@ -158,7 +158,7 @@ export function Hero({ logo }: { logo: string }) {
           ref={squareRef}
           aria-hidden
           className="nav-square absolute left-0 bg-lilac"
-          style={{ width: f(6), height: f(6), top: "50%", transform: "translate(0, -50%)" }}
+          style={{ width: f(6), height: f(6), top: `calc(50% + max(0px, 0.8 * (${NAV_NUDGE} - 1.75px)))` /* follows the words' nudge on screens above 1920, so it stays on their middle (Dana) */, transform: "translate(0, -50%)" }}
         />
         {NAV.map(([label, href]) => (
           <a
