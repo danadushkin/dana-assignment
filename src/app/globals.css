@@ -49,6 +49,10 @@ body {
   /* Figma's grid (hero, prizes) has its lines on multiples of 24 from the fold's top-left */
   background-position: 0 0;
 }
+/* 14" (up to 1600 wide): a narrower About paragraph, 7 even lines (Dana 30/12); 16" and up unchanged */
+@media (max-width: 1600px) {
+  .about-col { width: 380px !important; }
+}
 @media (min-width: 1921px) {
   .about-copy { text-wrap: pretty; }
 }

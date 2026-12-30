@@ -259,7 +259,7 @@ export function About({ ellipse }: { ellipse: string }) {
         About
       </h2>
       {/* copy + button in one column, so the button always clears the text (body text has a 16px floor) */}
-      <div style={{ ...abs(1336, 355), width: bodyW(433) }} /* 35px of air (ink to ink) under the heading and above the button (Dana 30/12) */>
+      <div className="about-col" style={{ ...abs(1336, 355), width: bodyW(433) }} /* 35px of air (ink to ink) under the heading and above the button (Dana 30/12) */>
         {/* above 1920 the column widens while the text stays 16px, and "try." was left alone on its line (2560, 3440):
             there the browser balances the last lines, and "wanted to try." never splits. Up to 1920 the breaks are unchanged (Dana 30/12) */}
         <p className="about-copy" style={RUN}>
