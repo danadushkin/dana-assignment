@@ -24,7 +24,7 @@
 }
 
 html {
-  scroll-behavior: auto; /* menu clicks jump straight to the fold (Dana) */
+  scroll-behavior: auto; /* menu clicks scroll (smoothly) to the fold from JS */
 }
 
 body {
@@ -46,7 +46,8 @@ body {
     linear-gradient(to right, #e3e2db 1px, transparent 1px),
     linear-gradient(to bottom, #e3e2db 1px, transparent 1px);
   background-size: calc(24 * var(--u)) calc(24 * var(--u));
-  background-position: calc(20 * var(--u)) calc(20 * var(--u));
+  /* Figma's grid (hero, prizes) has its lines on multiples of 24 from the fold's top-left */
+  background-position: 0 0;
 }
 .grid-bg-lilac {
   background-color: #faf0ff;
@@ -61,6 +62,10 @@ body {
 /* Dark buttons and anything dark that reacts to the mouse: black -> dark purple */
 /* sticky menu: transparent over the hero, cream backing once the page scrolls */
 /* Figma: Crux labels carry a 0.1 outside stroke in their own colour */
+/* About: the hand bobs towards the "Move the pieces" note */
+@keyframes point { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(calc(-4 * var(--f)), calc(-8 * var(--f))); } }
+.hand-point { animation: point 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hand-point { animation: none; } }
 .crux-bold { -webkit-text-stroke: 0.3px currentColor; }
 .site-nav { transition: background-color 0.3s ease, box-shadow 0.3s ease; }
 .site-nav.scrolled { background: rgba(246, 245, 241, 0.92); box-shadow: 0 2px 14px rgba(22, 9, 35, 0.08); backdrop-filter: blur(6px); }

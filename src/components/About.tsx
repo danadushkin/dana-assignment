@@ -86,14 +86,15 @@ const caption = (a: string, b: string, w: number) => (
     // side by side under the picture: stacked instead, left-aligned with it
     className="f-crux flex flex-col whitespace-nowrap uppercase text-stone"
     style={{
-      minWidth: f(w),
+      width: f(w),
       fontSize: crux(10),
       lineHeight: 1,
       marginTop: f(6),
     }}
   >
     <span>{a}</span>
-    <span>{b}</span>
+    {/* on the right, as in Figma, so it keeps clear of Connected Pieces */}
+    <span className="self-end">{b}</span>
   </div>
 );
 
@@ -138,9 +139,9 @@ export function About({ ellipse }: { ellipse: string }) {
   useScrollFx(grid, (r, vh) => {
     const items = grid.current?.querySelectorAll(".feat-item");
     if (!items) return;
-    // 0 as the grid's top enters the screen, 1 after scrolling a further 60% of a screen
-    const q = (vh - r.top) / (vh * 0.6);
-    items.forEach((it, i) => it.classList.toggle("on", q > 0.12 + i * 0.14));
+    // starts only once the whole grid (all six boxes) is on screen, then one after another
+    const q = (vh - r.bottom) / (vh * 0.4);
+    items.forEach((it, i) => it.classList.toggle("on", q > 0.02 + i * 0.15));
   });
   // window-relative coordinates: the frame sits at (0, 3515) in Figma
   const at = (x: number, y: number): CSSProperties => ({
@@ -203,11 +204,13 @@ export function About({ ellipse }: { ellipse: string }) {
         <Drag style={at(823, 3761)}>
           <Img f="b-magnifier.webp" w={74} h={89} />
         </Drag>
-        <Drag style={at(383, 4031)}>
-          <Img f="b-hand.webp" w={43} h={53} />
+        {/* Dana moved the hand under the "Move the pieces" note; it nudges up towards it */}
+        <Drag style={at(336, 3808)}>
+          <div className="hand-point">
+            <Img f="b-hand.webp" w={50} h={58} />
+          </div>
         </Drag>
-        {/* 40px lower than Figma: the module captions are 20px (two lines) here, and must not touch it */}
-        <Drag style={at(426, 3894)} label="Connected Pieces">
+        <Drag style={at(426, 3854)} label="Connected Pieces">
           <div
             className="relative text-center font-medium whitespace-nowrap"
             style={{

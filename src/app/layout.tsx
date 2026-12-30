@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 // --hs / --ft: how many design px the hero / footer give up so each fits the screen height
 // (Dana: on a 1920x1080 screen the hero's bottom row and badge must not be cut). The hero gives
 // up whole 24px grid cells so its bottom row still sits on the grid lines.
-const setUnit = `(function(){function s(){var e=document.documentElement,w=e.clientWidth/1920,d=e.style,h=innerHeight/w;d.setProperty('--u',w+'px');d.setProperty('--f',w+'px');var c=Math.min(8,Math.max(0,Math.ceil((1066-h)/24)));d.setProperty('--hs',24*c);d.setProperty('--hc',24*Math.floor(c/2));d.setProperty('--ft',Math.min(180,Math.max(0,Math.ceil(1080-h))))}s();addEventListener('resize',s)})()`;
+const setUnit = `(function(){function s(){var e=document.documentElement,w=e.clientWidth/1920,d=e.style,h=innerHeight/w;d.setProperty('--u',w+'px');d.setProperty('--f',w+'px');var c=Math.min(8,Math.max(-8,Math.ceil((1066-h)/24)));d.setProperty('--hs',24*c);d.setProperty('--hc',24*Math.floor(c/2));d.setProperty('--ft',Math.min(180,Math.max(0,Math.ceil(1080-h))))}s();addEventListener('resize',s)})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

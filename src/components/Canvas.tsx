@@ -22,19 +22,19 @@ export function Canvas() {
     const unit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--u")) || window.innerWidth / 1920;
     // the picture starts opening while the fold is still scrolling in (less empty cream before it)
     // and is full screen shortly after the pin starts
-    // Dana: full screen a little sooner, already done when the fold pins
-    const open = ease(range(-r.top, -0.75 * vh, -0.08 * vh));
+    // opens while the fold scrolls in, full screen shortly after the pin (as before 9:50)
+    const open = ease(range(-r.top, -0.55 * vh, 0.14 * (r.height - vh)));
     const fu = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1;
     const top = TOP * fu * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
-    // the picture finishes growing first (before the pin), then the guides + text rise
-    const rise = ease(range(p, 0.02, 0.2));
+    // the picture finishes growing first, then the guides + text rise
+    const rise = ease(range(p, 0.15, 0.38));
     if (over.current) {
       over.current.style.transform = `translateY(${(1 - rise) * vh}px)`;
       over.current.style.opacity = String(rise);
     }
-    const swap = range(p, 0.474, 0.604);
+    const swap = range(p, 0.5, 0.72);
     if (t1.current) {
       t1.current.style.opacity = String(1 - swap);
       t1.current.style.transform = `translateY(${-swap * 40 * fu}px)`;
@@ -53,7 +53,7 @@ export function Canvas() {
   );
 
   return (
-    <section ref={track} className="relative" style={{ height: "370vh" }}>
+    <section ref={track} className="relative" style={{ height: "210vh" }} /* Dana: less scrolling between the texts and on to the next fold (was 370vh) */>
       <div className="sticky top-0 h-screen overflow-hidden bg-cream">
         <div ref={pic} className="absolute inset-0" style={{ clipPath: `inset(${f(TOP)} ${u(135)} 0 ${u(135)})` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

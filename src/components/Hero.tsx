@@ -132,7 +132,7 @@ export function Hero({ logo }: { logo: string }) {
   };
 
   return (
-    <header id="top" className="grid-bg relative overflow-hidden" style={{ height: fTrim(1066, "--hs") }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
+    <header id="top" className="grid-bg relative overflow-hidden" style={{ height: `max(${f(860)}, 100vh)` }} onMouseMove={onMove} onMouseLeave={() => (last.current = null)}>
 
       <div ref={trailRef} className="pointer-events-none absolute inset-0 z-30" />
 
@@ -170,7 +170,7 @@ export function Hero({ logo }: { logo: string }) {
               const t = document.querySelector<HTMLElement>(href);
               if (!t) return;
               e.preventDefault();
-              window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+              window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
               history.replaceState(null, "", href);
             }}
           >
@@ -184,7 +184,7 @@ export function Hero({ logo }: { logo: string }) {
         <div className="font-medium" style={{ fontSize: f(45.34), lineHeight: f(39), letterSpacing: f(-1.36) }}>
           Futureproof 2026
         </div>
-        <h1 className="font-medium whitespace-nowrap" style={{ fontSize: f(140.5), lineHeight: f(119), letterSpacing: f(-4.21), marginTop: f(14) }}>
+        <h1 className="font-medium whitespace-nowrap" style={{ fontSize: f(140.5), lineHeight: f(119), letterSpacing: f(-4.21), marginTop: f(18) }}>
           <span className="relative isolate inline-block text-lilac">
             <span aria-hidden className="absolute -z-10 bg-plum" style={{ left: f(-3), top: f(1), width: f(315), height: f(129) }} />
             Build
@@ -193,7 +193,7 @@ export function Hero({ logo }: { logo: string }) {
           <span className="relative inline-block">
             Next
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/h-ellipse.svg" alt="" className="pointer-events-none absolute max-w-none" style={{ left: `calc(50% + ${f(43)})`, top: "50%", width: f(444), height: f(188), transform: "translate(-50%,-50%)" /* svg padded by 8 so the stroke is not cut */ }} />
+            <img src="/img/h-ellipse.svg" alt="" className="pointer-events-none absolute max-w-none" style={{ left: `calc(50% + ${f(45)})`, top: "50%", width: f(404), height: f(188), transform: "translate(-50%,-50%)" /* Figma 396x180, svg padded by 4 so the stroke is not cut */ }} />
           </span>
         </h1>
       </div>
