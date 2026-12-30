@@ -72,7 +72,7 @@ export function Faq() {
                     </button>
                     <div className="grid" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr", transition: `grid-template-rows 0.4s ${EASE}` }}>
                       <div className="overflow-hidden">
-                        <p style={{ width: bodyW(840), ...RUN, paddingBottom: f(32) }}>{a}</p>
+                        <p style={{ width: bodyW(680), ...RUN, paddingBottom: f(32) }} /* lines break at 680 (Dana) */>{a}</p>
                       </div>
                     </div>
                   </div>

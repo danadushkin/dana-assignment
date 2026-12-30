@@ -82,10 +82,10 @@ const Img = ({ f: file, w, h }: { f: string; w: number; h: number }) => (
 
 const caption = (a: string, b: string, w: number) => (
   // one line under the picture, name on the left and colour code on the right, at the design's
-  // 10px (Dana 30/12: exactly as in Figma, smaller type is fine here)
+  // largest size that still fits on one line within the picture width (Dana 30/12)
   <div
     className="f-crux flex justify-between whitespace-nowrap uppercase text-stone"
-    style={{ width: f(w), fontSize: f(10), lineHeight: 1, marginTop: f(3) }}
+    style={{ width: f(w), fontSize: f(14), lineHeight: 1, marginTop: f(4) }}
   >
     <span>{a}</span>
     <span>{b}</span>
@@ -156,9 +156,11 @@ export function About({ ellipse }: { ellipse: string }) {
           left: 0,
           top: 0,
           width: u(1280),
-          height: f(845),
-          borderRight: `${f(1.27)} solid #e8c6ff`,
-          borderBottom: `${f(1.27)} solid #e8c6ff`,
+          // every line in this fold is 1px (Dana). The grid's last column line sits under the right
+          // border and its last row line under the features' top rule, so neither doubles up.
+          height: `calc(${f(845)} + 1px)`,
+          borderRight: "1px solid #e8c6ff",
+          backgroundOrigin: "border-box",
         }}
       >
         <Drag style={at(228, 3808)}>
@@ -272,7 +274,7 @@ export function About({ ellipse }: { ellipse: string }) {
       <div
         ref={grid}
         className="feat absolute inset-x-0 grid grid-cols-3"
-        style={{ top: f(845), borderTop: `${f(1.27)} solid #e8c6ff` }}
+        style={{ top: f(845), borderTop: "1px solid #e8c6ff" }}
       >
         {FEATURES.map(([icon, title, desc]) => (
           <div
@@ -282,8 +284,8 @@ export function About({ ellipse }: { ellipse: string }) {
               height: f(163.5),
               padding: `${f(46)} 0 0 ${u(56)}`,
               gap: f(28),
-              borderRight: `${f(1.27)} solid #e8c6ff`,
-              borderBottom: `${f(1.27)} solid #e8c6ff`,
+              borderRight: "1px solid #e8c6ff",
+              borderBottom: "1px solid #e8c6ff",
             }}
           >
             <div className="feat-item flex items-start" style={{ gap: f(28) }}>

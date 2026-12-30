@@ -31,14 +31,14 @@ export function Canvas() {
     const top = TOP * fu * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
-    // the see-through box with the guides + text starts rising while the picture is still opening
-    // (Dana: earlier) and takes half a screen of scrolling (Dana: less fast)
-    const rise = soft(range(s, 0.06, 0.62));
+    // the see-through box with the guides + text rises from just below its place (not from off
+    // screen), so the box is in view from the start and the guides never show on their own (Dana)
+    const rise = soft(range(s, 0.02, 0.45));
     if (over.current) {
-      over.current.style.transform = `translateY(${(1 - rise) * vh}px)`;
+      over.current.style.transform = `translateY(${(1 - rise) * 0.4 * vh}px)`;
       over.current.style.opacity = String(rise);
     }
-    const swap = range(s, 0.78, 1.06);
+    const swap = range(s, 0.62, 0.9);
     if (t1.current) {
       t1.current.style.opacity = String(1 - swap);
       t1.current.style.transform = `translateY(${-swap * 40 * fu}px)`;
@@ -57,7 +57,7 @@ export function Canvas() {
   );
 
   return (
-    <section ref={track} className="relative" style={{ height: "225vh" }} /* Dana: less scrolling than the old 370vh; 1.25 screens pinned */>
+    <section ref={track} className="relative" style={{ height: "205vh" }} /* Dana: less scrolling than the old 370vh; 1.05 screens pinned */>
       <div className="sticky top-0 h-screen overflow-hidden bg-cream">
         <div ref={pic} className="absolute inset-0" style={{ clipPath: `inset(${f(TOP)} ${u(135)} 0 ${u(135)})` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
