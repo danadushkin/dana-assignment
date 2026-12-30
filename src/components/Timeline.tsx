@@ -71,6 +71,8 @@ export function Timeline() {
         .tl-day2.on{opacity:1;transform:none}
         .tl-day2.active{color:#160923}
         .tl-day1.dim{color:#a6a6a6}
+        .tl-days{--dg:28px}
+        @media (max-width:1600px){.tl-days{--dg:41px}}
       `}</style>
       <div className="sticky overflow-hidden" style={{ top: `max(0px, calc((100vh - ${f(946)}) / 2))`, height: f(946) }}>
         {/* headings are 72/70 everywhere, with the tags 12px above them */}
@@ -81,16 +83,16 @@ export function Timeline() {
           Your Rules.
         </h2>
 
-        {/* Day 02 starts at its design spot (496), or 28px (the 16" gap) under Day 01 if that is lower: on 14"
+        {/* Day 02 starts at its design spot (496), or --dg under Day 01 if that is lower (41px, the design gap, below 1600 wide; 28px above): on 14"
             screens the 16px text runs longer and the two days crowded together (Dana; 16" and up unchanged) */}
-        <div className="absolute flex flex-col" style={abs(42, 337, 380)}>
-          <div ref={d1} className="tl-day tl-day1" style={{ minHeight: `calc(${f(159)} - 28px)` }}>
+        <div className="tl-days absolute flex flex-col" style={abs(42, 337, 380)}>
+          <div ref={d1} className="tl-day tl-day1" style={{ minHeight: `calc(${f(159)} - var(--dg))` }}>
             <DayTitle n="01" title="Imagine & Build" />
             <p style={{ ...RUN, marginTop: f(14), width: bodyW(335) }}>
               Form your team, choose your challenge, and start making. Prototype fast. Test ideas. Break things. Change direction.
             </p>
           </div>
-          <div ref={d2} className="tl-day tl-day2" style={{ marginTop: 28 }}>
+          <div ref={d2} className="tl-day tl-day2" style={{ marginTop: "var(--dg)" }}>
             <DayTitle n="02" title="Build & Pitch" />
             <p style={{ ...RUN, marginTop: f(14), width: bodyW(341) }}>
               Turn your idea into something people can see, try, or understand. Then pitch it to the judges. No six-month plan required. Just show us what
