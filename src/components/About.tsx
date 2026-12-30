@@ -1,6 +1,6 @@
 "use client";
 import { useRef, type CSSProperties, type ReactNode } from "react";
-import { abs, u, f, crux, body, bodyW, RUN } from "@/lib/u";
+import { abs, u, f, body, bodyW, RUN } from "@/lib/u";
 import { useScrollFx } from "@/lib/useScrollFx";
 import { SmallButton, Tags } from "./Bits";
 
@@ -81,20 +81,14 @@ const Img = ({ f: file, w, h }: { f: string; w: number; h: number }) => (
 );
 
 const caption = (a: string, b: string, w: number) => (
+  // one line under the picture, name on the left and colour code on the right, at the design's
+  // 10px (Dana 30/12: exactly as in Figma, smaller type is fine here)
   <div
-    // Crux is never under 20px (Dana), twice the design's 10px, so the two labels no longer fit
-    // side by side under the picture: stacked instead, left-aligned with it
-    className="f-crux flex flex-col whitespace-nowrap uppercase text-stone"
-    style={{
-      width: f(w),
-      fontSize: crux(10),
-      lineHeight: 1,
-      marginTop: f(6),
-    }}
+    className="f-crux flex justify-between whitespace-nowrap uppercase text-stone"
+    style={{ width: f(w), fontSize: f(10), lineHeight: 1, marginTop: f(3) }}
   >
     <span>{a}</span>
-    {/* on the right, as in Figma, so it keeps clear of Connected Pieces */}
-    <span className="self-end">{b}</span>
+    <span>{b}</span>
   </div>
 );
 
@@ -204,12 +198,6 @@ export function About({ ellipse }: { ellipse: string }) {
         <Drag style={at(823, 3761)}>
           <Img f="b-magnifier.webp" w={74} h={89} />
         </Drag>
-        {/* Dana moved the hand under the "Move the pieces" note; it nudges up towards it */}
-        <Drag style={at(336, 3808)}>
-          <div className="hand-point">
-            <Img f="b-hand.webp" w={50} h={58} />
-          </div>
-        </Drag>
         <Drag style={at(426, 3854)} label="Connected Pieces">
           <div
             className="relative text-center font-medium whitespace-nowrap"
@@ -244,6 +232,12 @@ export function About({ ellipse }: { ellipse: string }) {
         </Drag>
         <Drag style={at(879, 3838)}>
           <Img f="b-note1.webp" w={225} h={162} />
+        </Drag>
+        {/* drawn after the notes so the hand sits on top of "Move the pieces" (Dana), nudging towards it */}
+        <Drag style={at(336, 3808)}>
+          <div className="hand-point">
+            <Img f="b-hand.webp" w={50} h={58} />
+          </div>
         </Drag>
       </div>
 

@@ -193,7 +193,7 @@ export function Hero({ logo }: { logo: string }) {
           <span className="relative inline-block">
             Next
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/h-ellipse.svg" alt="" className="pointer-events-none absolute max-w-none" style={{ left: `calc(50% + ${f(45)})`, top: "50%", width: f(404), height: f(188), transform: "translate(-50%,-50%)" /* Figma 396x180, svg padded by 4 so the stroke is not cut */ }} />
+            <img src="/img/h-ellipse.svg" alt="" className="pointer-events-none absolute max-w-none" style={{ left: `calc(50% + ${f(30)})`, top: `calc(50% + ${f(6)})`, width: f(404), height: f(198), transform: "translate(-50%,-50%)" /* Figma 396x190 (Dana widened it 30/12), svg padded by 4 so the stroke is not cut */ }} />
           </span>
         </h1>
       </div>

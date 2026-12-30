@@ -62,7 +62,7 @@ export function Timeline() {
   });
 
   return (
-    <section id="timeline" ref={track} className="relative" style={{ height: `calc(${f(923)} + 210vh)` }}>
+    <section id="timeline" ref={track} className="relative" style={{ height: `calc(${f(946)} + 210vh)` }}>
       <style>{`
         .tl-block{opacity:0;transform:translateY(${f(14)}) scale(.92);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
         .tl-block.on{opacity:1;transform:none}
@@ -72,22 +72,22 @@ export function Timeline() {
         .tl-day2.active{color:#160923}
         .tl-day1.dim{color:#a6a6a6}
       `}</style>
-      <div className="sticky overflow-hidden" style={{ top: `max(0px, calc((100vh - ${f(923)}) / 2))`, height: f(923) }}>
+      <div className="sticky overflow-hidden" style={{ top: `max(0px, calc((100vh - ${f(946)}) / 2))`, height: f(946) }}>
         {/* headings are 72/70 everywhere, with the tags 12px above them */}
-        <Tags a="Schedule" b="</SET_TIMEOUT>" style={abs(43, 79)} />
-        <h2 className="font-medium" style={{ ...abs(42, 114), fontSize: f(72), lineHeight: f(70), letterSpacing: f(-2.16) }}>
+        <Tags a="Schedule" b="</SET_TIMEOUT>" style={abs(43, 113)} />
+        <h2 className="font-medium" style={{ ...abs(42, 148), fontSize: f(72), lineHeight: f(70), letterSpacing: f(-2.16) }}>
           48 Hours.
           <br />
           Your Rules.
         </h2>
 
-        <div ref={d1} className="tl-day tl-day1" style={abs(42, 303, 380)}>
+        <div ref={d1} className="tl-day tl-day1" style={abs(42, 337, 380)}>
           <DayTitle n="01" title="Imagine & Build" />
           <p style={{ ...RUN, marginTop: f(14), width: bodyW(335) }}>
             Form your team, choose your challenge, and start making. Prototype fast. Test ideas. Break things. Change direction.
           </p>
         </div>
-        <div ref={d2} className="tl-day tl-day2" style={abs(42, 462, 380)}>
+        <div ref={d2} className="tl-day tl-day2" style={abs(42, 496, 380)}>
           <DayTitle n="02" title="Build & Pitch" />
           <p style={{ ...RUN, marginTop: f(14), width: bodyW(341) }}>
             Turn your idea into something people can see, try, or understand. Then pitch it to the judges. No six-month plan required. Just show us what
@@ -95,7 +95,7 @@ export function Timeline() {
           </p>
         </div>
 
-        <div className="absolute overflow-hidden" style={{ ...box(639, 0, 1239, 763), top: f(76), border: `${u(0.96)} solid #e8c6ff` }}>
+        <div className="absolute overflow-hidden" style={{ ...box(639, 0, 1239, 763), top: f(88), border: `${u(0.96)} solid #e8c6ff` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/tl-grid.svg" alt="" className="absolute inset-0 size-full" />
           {["00:00", "12:00", "24:00", "36:00"].map((t, i) => (

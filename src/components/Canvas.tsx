@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { u, range, ease, f } from "@/lib/u";
-import { useScrollFx, pinProgress } from "@/lib/useScrollFx";
+import { useScrollFx } from "@/lib/useScrollFx";
 import { Selected } from "./Bits";
 
 // The illustration fold. Pinned while you scroll: the picture opens from a framed box to the
@@ -9,6 +9,9 @@ import { Selected } from "./Bits";
 // text changes while the picture stays.
 // cream above the framed picture before it opens (Figma 173; Dana: keep it, only smaller)
 const TOP = 70;
+
+// gentle in-and-out curve for the rising box, so it never rushes in (ease() front-loads the motion)
+const soft = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
 
 export function Canvas() {
   const track = useRef<HTMLElement>(null);
@@ -18,23 +21,24 @@ export function Canvas() {
   const t2 = useRef<HTMLDivElement>(null);
 
   useScrollFx(track, (r, vh) => {
-    const p = pinProgress(r, vh);
     const unit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--u")) || window.innerWidth / 1920;
-    // the picture starts opening while the fold is still scrolling in (less empty cream before it)
-    // and is full screen shortly after the pin starts
-    // opens while the fold scrolls in, full screen shortly after the pin (as before 9:50)
-    const open = ease(range(-r.top, -0.55 * vh, 0.14 * (r.height - vh)));
+    // timings in screens scrolled past the pin (s), not shares of the fold, so shortening the fold
+    // does not speed them up. The picture opens while the fold scrolls in and is full screen
+    // a third of a screen into the pin (as before 9:50, with the cream band lingering).
+    const s = -r.top / vh;
+    const open = ease(range(s, -0.55, 0.32));
     const fu = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--f")) || 1;
     const top = TOP * fu * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
-    // the picture finishes growing first, then the guides + text rise
-    const rise = ease(range(p, 0.15, 0.38));
+    // the see-through box with the guides + text starts rising while the picture is still opening
+    // (Dana: earlier) and takes half a screen of scrolling (Dana: less fast)
+    const rise = soft(range(s, 0.06, 0.62));
     if (over.current) {
       over.current.style.transform = `translateY(${(1 - rise) * vh}px)`;
       over.current.style.opacity = String(rise);
     }
-    const swap = range(p, 0.5, 0.72);
+    const swap = range(s, 0.78, 1.06);
     if (t1.current) {
       t1.current.style.opacity = String(1 - swap);
       t1.current.style.transform = `translateY(${-swap * 40 * fu}px)`;
@@ -53,7 +57,7 @@ export function Canvas() {
   );
 
   return (
-    <section ref={track} className="relative" style={{ height: "210vh" }} /* Dana: less scrolling between the texts and on to the next fold (was 370vh) */>
+    <section ref={track} className="relative" style={{ height: "225vh" }} /* Dana: less scrolling than the old 370vh; 1.25 screens pinned */>
       <div className="sticky top-0 h-screen overflow-hidden bg-cream">
         <div ref={pic} className="absolute inset-0" style={{ clipPath: `inset(${f(TOP)} ${u(135)} 0 ${u(135)})` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
