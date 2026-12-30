@@ -24,46 +24,16 @@ export default function Page() {
   const logo = svg("logo.svg");
   return (
     <>
-      {/* Phones and small tablets get a note instead of the page: it is designed for desktop only. */}
+      {/* Phones and small tablets get only this line, centred, instead of the page: it is designed for desktop only (Dana 30/12) */}
       <div
-        className="desktop-only grid-bg fixed inset-0 z-[100] flex-col items-center justify-center px-8 text-center"
+        className="desktop-only bg-cream fixed inset-0 z-[100] items-center justify-center px-8 text-center"
         role="dialog"
         aria-label="Desktop only"
       >
-        <div
-          style={{ width: 150, height: 110 }}
-          dangerouslySetInnerHTML={{ __html: logo }}
-        />
-        <p
-          className="font-medium"
-          style={{
-            fontSize: 34,
-            lineHeight: 1.05,
-            letterSpacing: -0.8,
-            marginTop: 36,
-          }}
-        >
-          Best seen on
-          <br />a <span className="bg-plum px-1.5 text-lilac">bigger</span>{" "}
-          screen
-        </p>
-        <p
-          style={{
-            fontSize: 17,
-            lineHeight: 1.4,
-            marginTop: 18,
-            maxWidth: 300,
-          }}
-        >
+        <p style={{ fontSize: 17, lineHeight: 1.4, maxWidth: 300 }}>
           This site is available on desktop only. Open it on your computer to
           explore Futureproof 2026.
         </p>
-        <span
-          className="f-crux uppercase text-violet"
-          style={{ fontSize: 20, marginTop: 28 }}
-        >
-          &lt;/desktop_only&gt;
-        </span>
       </div>
       <main>
         <Hero logo={logo} />
