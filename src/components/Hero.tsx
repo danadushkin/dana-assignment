@@ -246,7 +246,7 @@ export function Hero({ logo }: { logo: string }) {
         </div>
       ))}
 
-      <div ref={badgeRef} className="absolute" style={{ ...absR(1618, 771, 260), top: fTrim(771, "--hs"), zIndex: 20 }}>
+      <div ref={badgeRef} className="absolute" style={{ ...absR(1618, 771, 260), top: `calc(100% - ${f(42 + 260)})` /* 42 from the right and the bottom on every screen (Dana 30/12) */, zIndex: 20 }}>
         <Badge />
       </div>
     </header>
