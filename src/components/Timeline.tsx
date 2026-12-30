@@ -81,20 +81,23 @@ export function Timeline() {
           Your Rules.
         </h2>
 
-        <div ref={d1} className="tl-day tl-day1" style={abs(42, 337, 380)}>
-          <DayTitle n="01" title="Imagine & Build" />
-          <p style={{ ...RUN, marginTop: f(14), width: bodyW(335) }}>
-            Form your team, choose your challenge, and start making. Prototype fast. Test ideas. Break things. Change direction.
-          </p>
+        {/* Day 02 starts at its design spot (496), or 28px (the 16" gap) under Day 01 if that is lower: on 14"
+            screens the 16px text runs longer and the two days crowded together (Dana; 16" and up unchanged) */}
+        <div className="absolute flex flex-col" style={abs(42, 337, 380)}>
+          <div ref={d1} className="tl-day tl-day1" style={{ minHeight: `calc(${f(159)} - 28px)` }}>
+            <DayTitle n="01" title="Imagine & Build" />
+            <p style={{ ...RUN, marginTop: f(14), width: bodyW(335) }}>
+              Form your team, choose your challenge, and start making. Prototype fast. Test ideas. Break things. Change direction.
+            </p>
+          </div>
+          <div ref={d2} className="tl-day tl-day2" style={{ marginTop: 28 }}>
+            <DayTitle n="02" title="Build & Pitch" />
+            <p style={{ ...RUN, marginTop: f(14), width: bodyW(341) }}>
+              Turn your idea into something people can see, try, or understand. Then pitch it to the judges. No six-month plan required. Just show us what
+              the future could look like.
+            </p>
+          </div>
         </div>
-        <div ref={d2} className="tl-day tl-day2" style={abs(42, 496, 380)}>
-          <DayTitle n="02" title="Build & Pitch" />
-          <p style={{ ...RUN, marginTop: f(14), width: bodyW(341) }}>
-            Turn your idea into something people can see, try, or understand. Then pitch it to the judges. No six-month plan required. Just show us what
-            the future could look like.
-          </p>
-        </div>
-
         <div className="absolute overflow-hidden" style={{ ...box(639, 0, 1239, 763), top: f(88), border: `${u(0.96)} solid #e8c6ff` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/tl-grid.svg" alt="" className="absolute inset-0 size-full" />

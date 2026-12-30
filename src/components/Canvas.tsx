@@ -31,14 +31,15 @@ export function Canvas() {
     const top = TOP * fu * (1 - open);
     const side = 135 * unit * (1 - open);
     if (pic.current) pic.current.style.clipPath = `inset(${top}px ${side}px 0px ${side}px)`;
-    // the see-through box with the guides + text rises from just below its place (not from off
-    // screen), so the box is in view from the start and the guides never show on their own (Dana)
-    const rise = soft(range(s, 0.02, 0.45));
+    // the see-through box, guides and text start fading in while the picture is still only about
+    // a third open (Dana's screenshot), riding up with the fold as it scrolls in, and are fully
+    // there just as the fold pins
+    const rise = soft(range(s, -0.45, 0.05));
     if (over.current) {
-      over.current.style.transform = `translateY(${(1 - rise) * 0.4 * vh}px)`;
+      over.current.style.transform = `translateY(${(1 - rise) * 0.12 * vh}px)`;
       over.current.style.opacity = String(rise);
     }
-    const swap = range(s, 0.62, 0.9);
+    const swap = range(s, 0.35, 0.65);
     if (t1.current) {
       t1.current.style.opacity = String(1 - swap);
       t1.current.style.transform = `translateY(${-swap * 40 * fu}px)`;
@@ -57,7 +58,7 @@ export function Canvas() {
   );
 
   return (
-    <section ref={track} className="relative" style={{ height: "205vh" }} /* Dana: less scrolling than the old 370vh; 1.05 screens pinned */>
+    <section ref={track} className="relative" style={{ height: "185vh" }} /* Dana: less scrolling than the old 370vh; 0.85 screens pinned */>
       <div className="sticky top-0 h-screen overflow-hidden bg-cream">
         <div ref={pic} className="absolute inset-0" style={{ clipPath: `inset(${f(TOP)} ${u(135)} 0 ${u(135)})` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

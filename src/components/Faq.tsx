@@ -37,7 +37,7 @@ export function Faq() {
           to Know
         </span>
       </h2>
-      <SmallButton style={abs(42, 397)} />
+      <SmallButton style={abs(42, 387)} />
 
       <div style={{ marginLeft: u(959), width: u(919), paddingTop: f(96) }}>
         {GROUPS.map(([group, rows], gi) => (

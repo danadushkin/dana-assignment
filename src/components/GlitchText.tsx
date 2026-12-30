@@ -28,9 +28,15 @@ export function GlitchText({ text }: { text: string }) {
     };
     busy.current = requestAnimationFrame(tick);
   };
+  // the real word stays in place (invisible) to hold its width, and the scramble is drawn over
+  // it, so the other menu items never shift while the letters change (Dana)
   return (
-    <span ref={ref} onMouseEnter={run} aria-label={text}>
-      {text}
+    <span className="relative inline-block whitespace-nowrap" onMouseEnter={run}>
+      <span className="sr-only">{text}</span>
+      <span className="invisible" aria-hidden>{text}</span>
+      <span ref={ref} className="absolute top-0 left-0" aria-hidden>
+        {text}
+      </span>
     </span>
   );
 }

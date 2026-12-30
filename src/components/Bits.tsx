@@ -45,7 +45,8 @@ export function SmallButton({ style }: { style?: CSSProperties }) {
     <a
       href="#register"
       className="btn-dark f-haffer flex items-center justify-center font-medium text-cream"
-      style={{ width: f(150), height: f(53), borderRadius: f(13), fontSize: body(16), ...style }}
+      // never narrower than on a 16" screen (135px): on 14" the 16px label left it too tight (Dana)
+      style={{ width: `max(${f(150)}, 135px)`, height: f(53), borderRadius: f(13), fontSize: body(16), ...style }}
     >
       Register Now
     </a>
